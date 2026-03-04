@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Orthodontic Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1a3a4a;--a:#c8965a;--bg:#f5f0ea;--s:#fff;--s2:#faf7f3;--b:#e0d8ce;--t:#1a2730;--m:#7a8a92;--d:#c0392b;--ok:#1e8c5a;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--t);min-height:100vh;-webkit-text-size-adjust:100%;}
+input,select{width:100%;padding:11px 13px;border:1.5px solid var(--b);border-radius:10px;font-family:"DM Sans",sans-serif;font-size:14px;color:var(--t);background:var(--s2);outline:none;-webkit-appearance:none;transition:border-color .2s;}
+input:focus,select:focus{border-color:var(--a);}
+.inp-upper{text-transform:uppercase;}
+.inp-cap{text-transform:capitalize;}
+input[readonly]{background:#f0f0f0;color:var(--m);}
+.btn{padding:11px 18px;border:none;border-radius:10px;font-family:"DM Sans",sans-serif;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;touch-action:manipulation;}
+.bp{background:var(--p);color:#fff;}.ba{background:var(--a);color:#fff;}.bd{background:var(--d);color:#fff;}.bw{background:#e67e22;color:#fff;}.bn{background:#e0d8ce;color:var(--t);}.bgn{background:#d4f4e4;color:var(--ok);}
+.bsm{padding:8px 14px;font-size:12px;}
+.card{background:var(--s);border-radius:14px;padding:20px;box-shadow:0 4px 20px rgba(26,58,74,.08);border:1px solid var(--b);margin-bottom:18px;}
+.ct{font-family:"Playfair Display",serif;font-size:17px;color:var(--p);margin-bottom:14px;}
+.fg{margin-bottom:14px;position:relative;}
+.fg label{display:block;font-size:11px;font-weight:600;color:var(--m);margin-bottom:5px;text-transform:uppercase;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.as{background:#d4f4e4;color:var(--ok);border:1px solid #a8e6c8;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:12px;}
+.ae{background:#fde8e6;color:var(--d);border:1px solid #f5b8b4;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:12px;}
+.badge{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;}
+.bbb{background:#dde8f0;color:#1a3a4a;}.bgo{background:#d4f4e4;color:var(--ok);}.brr{background:#fde8e6;color:var(--d);}.bor{background:#fef3e2;color:#e67e22;}
+table{width:100%;border-collapse:collapse;}
+th{text-align:left;font-size:10px;font-weight:700;color:var(--m);text-transform:uppercase;padding:9px 11px;border-bottom:1.5px solid var(--b);background:var(--s2);white-space:nowrap;}
+td{padding:10px 11px;font-size:13px;border-bottom:1px solid var(--b);vertical-align:middle;}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.sc{background:var(--s);border-radius:10px;padding:14px 16px;border:1px solid var(--b);}
+.sl{font-size:10px;text-transform:uppercase;color:var(--m);font-weight:600;}
+.sv{font-family:"Playfair Display",serif;font-size:20px;color:var(--p);margin-top:3px;}
+.pmb{flex:1;min-width:80px;padding:11px 8px;border:2px solid var(--b);border-radius:10px;background:var(--s2);cursor:pointer;text-align:center;font-size:13px;font-weight:600;color:var(--m);touch-action:manipulation;}
+.pmb.sel{border-color:var(--a);background:#fdf7ef;color:var(--a);}
+.ar{display:flex;align-items:center;gap:10px;background:var(--s2);border:1.5px solid var(--b);border-radius:10px;padding:12px 14px;margin-bottom:8px;flex-wrap:wrap;cursor:pointer;}
+.ar.sel{border-color:var(--a);background:#fdf7ef;}
+.ar input[type=checkbox]{width:20px;height:20px;cursor:pointer;accent-color:var(--a);flex-shrink:0;}
+.ar label{flex:1;font-size:13px;font-weight:500;cursor:pointer;}
+.ar .amt{width:100px;padding:7px 9px;text-align:right;font-size:13px;border:1.5px solid var(--b);border-radius:8px;background:#fff;outline:none;flex-shrink:0;}
+.tbar{display:flex;justify-content:space-between;align-items:center;background:var(--p);color:#fff;border-radius:10px;padding:14px 18px;margin:14px 0;}
+.tbar .lbl{font-size:11px;opacity:.7;text-transform:uppercase;}
+.tbar .val{font-family:"Playfair Display",serif;font-size:22px;}
+.pib{background:var(--s2);border-radius:9px;padding:13px 15px;border:1px solid var(--b);margin-top:8px;}
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.il{font-size:10px;color:var(--m);text-transform:uppercase;}
+.iv{font-weight:600;font-size:13px;margin-top:2px;}
+.lov{position:fixed;inset:0;background:rgba(26,58,74,.6);z-index:999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;}
+.spin{width:40px;height:40px;border:4px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;}
+@keyframes sp{to{transform:rotate(360deg);}}
+.mov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px;}
+.mbox{background:#fff;border-radius:16px;padding:26px;max-width:380px;width:100%;}
+#lpage{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a3a4a,#2d5a70 60%,#c8965a);padding:16px;}
+.lcard{background:#fff;border-radius:20px;padding:40px 32px;width:100%;max-width:400px;box-shadow:0 32px 80px rgba(0,0,0,.25);}
+.topbar{background:var(--p);color:#fff;padding:0 16px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(0,0,0,.2);}
+.tbrand{font-family:"Playfair Display",serif;font-size:18px;}
+.tbrand span{color:var(--a);}
+.tbadge{background:var(--a);font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;text-transform:uppercase;}
+.sidebar{position:fixed;top:56px;left:0;width:220px;background:#fff;border-right:1.5px solid var(--b);bottom:0;z-index:150;padding:12px 8px;overflow-y:auto;transition:transform .25s;}
+.ns{font-size:10px;font-weight:700;color:var(--m);text-transform:uppercase;padding:0 8px;margin:8px 0 4px;}
+.ni{display:flex;align-items:center;gap:8px;padding:10px 8px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:500;color:var(--m);margin-bottom:2px;touch-action:manipulation;}
+.ni:hover,.ni.active{background:rgba(26,58,74,.08);color:var(--p);font-weight:600;}
+.main-content{margin-left:220px;min-height:calc(100vh - 56px);}
+.page{display:none;padding:24px 20px;max-width:980px;margin:0 auto;}
+.ph{margin-bottom:20px;}
+.ph h2{font-family:"Playfair Display",serif;font-size:22px;color:var(--p);}
+.ph p{color:var(--m);font-size:13px;margin-top:3px;}
+.dov{position:fixed;inset:0;z-index:149;background:rgba(0,0,0,.3);display:none;}
+.btnmenu{display:none;}
+.fb{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px;}
+.fb .fg{margin-bottom:0;flex:1;min-width:140px;}
+.brow{display:flex;gap:8px;flex-wrap:wrap;}
+.pag{display:flex;align-items:center;gap:6px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.pag button{padding:7px 13px;border:1.5px solid var(--b);border-radius:8px;background:#fff;font-family:"DM Sans",sans-serif;font-size:12px;font-weight:600;cursor:pointer;color:var(--m);}
+.pag button.active{background:var(--p);color:#fff;border-color:var(--p);}
+.pag button:disabled{opacity:.4;cursor:default;}
+.pag .pinfo{font-size:12px;color:var(--m);}
+.ac-wrap{position:relative;}
+.ac-list{position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid var(--a);border-radius:0 0 10px 10px;z-index:300;max-height:220px;overflow-y:auto;box-shadow:0 8px 24px rgba(0,0,0,.12);}
+.ac-item{padding:10px 14px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--b);}
+.ac-item:last-child{border-bottom:none;}
+.ac-item:hover{background:var(--s2);}
+.prog-bar{background:rgba(255,255,255,.2);border-radius:20px;height:12px;margin-top:14px;}
+.prog-fill{background:var(--a);border-radius:20px;height:12px;transition:width .6s;}
+tr.ann td{opacity:.45;text-decoration:line-through;}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .main-content{margin-left:0;}
+  .btnmenu{display:flex;}
+  .dov.open{display:block;}
+  .g2{grid-template-columns:1fr;}
+  .g3{grid-template-columns:1fr 1fr;}
+  .ig{grid-template-columns:1fr 1fr;}
+  .fb .fg{min-width:calc(50% - 8px);}
+  .page{padding:16px 12px;}
+  .brow .btn{flex:1;justify-content:center;}
+  th,td{padding:8px 8px;font-size:12px;}
+  .card{padding:14px;}
+}
+@media(max-width:480px){
+  .g2,.g3{grid-template-columns:1fr;}
+  .fb .fg{min-width:100%;}
+  .lcard{padding:28px 20px;}
+}
+</style>
+</head>
+<body>
+<div id="lov" class="lov" style="display:none;"><div class="spin"></div><div style="color:#fff;font-size:15px;font-weight:600;">Chargement...</div></div>
+<div id="cmod" class="mov" style="display:none;"><div class="mbox"><div style="font-family:'Playfair Display',serif;font-size:17px;color:#1a3a4a;margin-bottom:10px;">Confirmation</div><div id="cmsg" style="font-size:13px;color:#7a8a92;margin-bottom:20px;line-height:1.6;"></div><div style="display:flex;gap:10px;justify-content:flex-end;"><button class="btn bn" id="cno">Annuler</button><button class="btn bd" id="cyes">Confirmer</button></div></div></div>
+
+<div id="lpage">
+  <div class="lcard">
+    <div style="text-align:center;margin-bottom:28px;">
+      <div style="font-family:'Playfair Display',serif;font-size:26px;color:#1a3a4a;">Orthodontic <span style="color:#c8965a;">Studio</span></div>
+      <div style="font-size:11px;color:#7a8a92;margin-top:5px;letter-spacing:2px;text-transform:uppercase;">Gestion des encaissements</div>
+    </div>
+    <div class="fg"><label>Login</label><input type="text" id="li" placeholder="Identifiant" autocomplete="username"></div>
+    <div class="fg"><label>Mot de passe</label><input type="password" id="lp" placeholder="..." autocomplete="current-password"></div>
+    <div id="lerr" class="ae" style="display:none;"></div>
+    <button class="btn bp" id="btnlog" style="width:100%;justify-content:center;margin-top:4px;font-size:15px;padding:13px;">Se connecter</button>
+  </div>
+</div>
+
+<div id="app" style="display:none;flex-direction:column;min-height:100vh;">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="btn btnmenu" id="btnmenu" style="background:rgba(255,255,255,.15);color:#fff;padding:8px 10px;font-size:18px;">&#9776;</button>
+      <div class="tbrand">Orthodontic <span>Studio</span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span id="tuser" style="font-size:12px;opacity:.8;"></span>
+      <span id="tbadge" class="tbadge"></span>
+      <button id="btnout" style="background:rgba(255,255,255,.15);color:#fff;padding:7px 12px;border-radius:8px;font-size:12px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;">Quitter</button>
+    </div>
+  </div>
+  <div class="dov" id="dov"></div>
+  <div class="sidebar" id="sidebar">
+    <div class="ns">Navigation</div>
+    <div class="ni" id="nenc">&#128179; Encaissements</div>
+    <div class="ni" id="npat">&#128100; Patients</div>
+    <div id="admn" style="display:none;">
+      <div class="ns" style="margin-top:10px;">Administration</div>
+      <div class="ni" id="ncons">&#128202; Consultation</div>
+      <div class="ni" id="nenc2">&#128203; Encours patient</div>
+      <div class="ni" id="nsuivi">&#128200; Suivi global patients</div>
+      <div class="ni" id="nann">&#128683; Annulations</div>
+      <div class="ni" id="nupd">&#9998;&#65039; Mise a jour patients</div>
+      <div class="ni" id="nclo">&#128274; Cloture patients</div>
+      <div class="ni" id="nusr">&#128273; Utilisateurs</div>
+      <div class="ni" id="nrap">&#128196; Rapport</div>
+      <div class="ni" id="nsav">&#128190; Sauvegarde</div>
+    </div>
+    <div style="margin-top:16px;padding:8px;border-top:1px solid #e0d8ce;">
+      <div style="font-size:11px;color:#7a8a92;">Connecte :</div>
+      <div id="duser" style="font-weight:600;font-size:13px;color:#1a3a4a;"></div>
+    </div>
+  </div>
+  <div class="main-content">
+
+  <!-- ENCAISSEMENT -->
+  <div id="page-enc" class="page">
+    <div class="ph"><h2>Saisie d'encaissement</h2><p>Recherchez un patient et saisissez les actes</p></div>
+    <div id="eok" class="as" style="display:none;"></div>
+    <div id="eerr" class="ae" style="display:none;"></div>
+    <div class="card">
+      <div class="ct">Patient</div>
+      <div class="fg ac-wrap">
+        <label>Rechercher par nom, prenom, telephone ou ref. Orthalis</label>
+        <input type="text" id="esrch" placeholder="Tapez au moins 2 caracteres..." autocomplete="off">
+        <div class="ac-list" id="ac-enc" style="display:none;"></div>
+      </div>
+      <div class="fg"><label>Patient selectionne</label><select id="epat"><option value="">-- Selectionnez --</option></select></div>
+      <div id="pinfo" class="pib" style="display:none;">
+        <div class="ig">
+          <div><div class="il">N Dossier</div><div class="iv" id="pinum"></div></div>
+          <div><div class="il">Nom</div><div class="iv" id="pinom"></div></div>
+          <div><div class="il">Telephone</div><div class="iv" id="pitel"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">Actes effectues</div>
+      <div id="alist"></div>
+      <div class="tbar"><div class="lbl">Total</div><div class="val" id="tval">0,000 TND</div></div>
+    </div>
+    <div class="card">
+      <div class="ct">Modalite de reglement</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <div class="pmb" id="pmesp">&#128181;<br>Especes</div>
+        <div class="pmb" id="pmchq">&#128221;<br>Cheque</div>
+        <div class="pmb" id="pmcb">&#128179;<br>Carte</div>
+      </div>
+      <div id="pmerr" class="ae" style="display:none;">Veuillez selectionner une modalite.</div>
+    </div>
+    <div class="brow">
+      <button class="btn bp" id="bsave">&#128190; Enregistrer</button>
+      <button class="btn ba" id="btkt" style="display:none;">&#128424; Imprimer ticket</button>
+    </div>
+  </div>
+
+  <!-- PATIENTS -->
+  <div id="page-pat" class="page">
+    <div class="ph"><h2>Patients</h2><p>Creez et consultez les fiches patients</p></div>
+    <div class="card">
+      <div class="ct">Nouveau patient</div>
+      <div id="pok" class="as" style="display:none;"></div>
+      <div id="perr" class="ae" style="display:none;"></div>
+      <div class="g2">
+        <div class="fg"><label>ID Patient (auto)</label><input id="ppid" readonly></div>
+        <div class="fg"><label>Reference dossier Orthalis</label><input id="portho" placeholder="REF-001"></div>
+      </div>
+      <div class="g2">
+        <div class="fg ac-wrap"><label>Nom *</label><input type="text" id="pnom" class="inp-upper" placeholder="NOM" autocomplete="off"><div class="ac-list" id="ac-nom" style="display:none;"></div></div>
+        <div class="fg ac-wrap"><label>Prenom *</label><input type="text" id="ppre" class="inp-cap" placeholder="Prenom" autocomplete="off"><div class="ac-list" id="ac-pre" style="display:none;"></div></div>
+        <div class="fg"><label>Telephone *</label><input id="ptel" placeholder="XX XXX XXX"></div>
+        <div class="fg"><label>Solde initial de migration (TND)</label><input type="number" id="psol" placeholder="0,000" step="0.001"></div>
+        <div class="fg"><label>Montant total de traitement (TND) *</label><input type="number" id="pmtt" placeholder="0,000" step="0.001" min="0"></div>
+      </div>
+      <div class="brow">
+        <button class="btn bp" id="bspat">&#128190; Enregistrer</button>
+        <button class="btn ba" id="bspat-enc" style="display:none;">&#128179; Aller a l'encaissement</button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+        <div class="ct" id="patttl" style="margin-bottom:0;">Liste des patients</div>
+        <input type="text" id="patsrch" placeholder="Rechercher..." style="width:180px;padding:7px 11px;font-size:13px;">
+      </div>
+      <div class="tw"><table><thead><tr><th>ID</th><th>Ref Orthalis</th><th>Nom</th><th>Telephone</th><th>Solde</th><th>Mtt Traitement</th><th>Statut</th></tr></thead><tbody id="ptbl"></tbody></table></div>
+      <div class="pag" id="pat-pag"></div>
+    </div>
+  </div>
+
+  <!-- CONSULTATION -->
+  <div id="page-cons" class="page">
+    <div class="ph"><h2>Consultation</h2><p>Filtrez et analysez les encaissements</p></div>
+    <div class="card">
+      <div class="ct">Filtres</div>
+      <div class="fb">
+        <div class="fg"><label>Date debut</label><input type="date" id="fd1"></div>
+        <div class="fg"><label>Date fin</label><input type="date" id="fd2"></div>
+        <div class="fg"><label>Montant min</label><input type="number" id="fm1" placeholder="0"></div>
+        <div class="fg"><label>Montant max</label><input type="number" id="fm2" placeholder="99999"></div>
+      </div>
+      <div class="fb">
+        <div class="fg"><label>Patient</label><select id="fpat"><option value="">Tous</option></select></div>
+        <div class="fg"><label>Acte</label><select id="fact"><option value="">Tous</option></select></div>
+        <div class="fg"><label>Modalite</label><select id="fmod"><option value="">Toutes</option><option value="esp">Especes</option><option value="chq">Cheque</option><option value="cb">Carte</option></select></div>
+        <div class="fg"><label>Utilisateur</label><select id="fusr"><option value="">Tous</option></select></div>
+        <div class="fg"><label>Statut patient</label><select id="fstat"><option value="">Tous</option><option value="actif">Actif</option><option value="cloture">Cloture</option></select></div>
+        <div style="display:flex;align-items:flex-end;gap:8px;padding-bottom:14px;">
+          <button class="btn bp bsm" id="bfilt">Filtrer</button>
+          <button class="btn ba bsm" id="bcpdf" style="display:none;">Imprimer</button>
+        </div>
+      </div>
+    </div>
+    <div id="csum" class="card" style="display:none;"><div class="ct">Recap patient</div><div class="g3" id="csumv"></div></div>
+    <div class="g3" id="cstat" style="display:none;margin-bottom:18px;"></div>
+    <div class="card" id="cres" style="display:none;">
+      <div class="ct" id="crestl">Resultats</div>
+      <div class="tw"><table><thead><tr><th>Ticket</th><th>Date</th><th>Patient</th><th>Actes</th><th>Modalite</th><th>Par</th><th>Total</th></tr></thead><tbody id="ctbl"></tbody><tfoot id="cfoot"></tfoot></table></div>
+      <div class="pag" id="cons-pag"></div>
+    </div>
+  </div>
+
+  <!-- ENCOURS PATIENT -->
+  <div id="page-enc2" class="page">
+    <div class="ph"><h2>Encours patient</h2><p>Suivi financier detaille par patient</p></div>
+    <div class="card">
+      <div class="ct">Rechercher un patient</div>
+      <div class="g2">
+        <div class="fg ac-wrap">
+          <label>Nom, Prenom, Telephone ou Ref. Orthalis</label>
+          <input type="text" id="enc2-srch" placeholder="Tapez pour rechercher..." autocomplete="off">
+          <div class="ac-list" id="ac-enc2" style="display:none;"></div>
+        </div>
+        <div class="fg"><label>Patient</label><select id="enc2-pat"><option value="">-- Selectionnez --</option></select></div>
+      </div>
+      <div class="g2">
+        <div class="fg"><label>Date debut (optionnel)</label><input type="date" id="enc2-d1"></div>
+        <div class="fg"><label>Date fin (optionnel)</label><input type="date" id="enc2-d2"></div>
+      </div>
+      <div class="brow">
+        <button class="btn bp" id="btn-enc2">&#128202; Afficher l'encours</button>
+        <button class="btn ba" id="btn-enc2-print" style="display:none;">&#128424; Imprimer rapport</button>
+      </div>
+    </div>
+    <div id="enc2-result" style="display:none;">
+      <div class="card">
+        <div class="ct" id="enc2-patname">Recapitulatif financier</div>
+        <div style="background:#1a3a4a;border-radius:12px;padding:20px;margin-bottom:16px;">
+          <div class="g3" style="gap:16px;margin-bottom:16px;">
+            <div style="text-align:center;">
+              <div style="font-size:10px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;">Montant total traitement</div>
+              <div style="font-family:'Playfair Display',serif;font-size:22px;color:#fff;margin-top:6px;" id="enc2-mtt">--</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:10px;color:rgba(200,150,90,.8);text-transform:uppercase;letter-spacing:1px;">Encaisse (traitement)</div>
+              <div style="font-family:'Playfair Display',serif;font-size:22px;color:#c8965a;margin-top:6px;" id="enc2-enc">--</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:10px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;">Restant du</div>
+              <div style="font-family:'Playfair Display',serif;font-size:22px;color:#f39c12;margin-top:6px;" id="enc2-rest">--</div>
+            </div>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" id="enc2-bar" style="width:0%;"></div></div>
+          <div style="text-align:center;color:rgba(255,255,255,.7);font-size:13px;margin-top:8px;" id="enc2-pct">0%</div>
+        </div>
+        <div class="ct">Autres encaissements</div>
+        <div class="g3" id="enc2-autres" style="margin-bottom:0;"></div>
+      </div>
+      <div class="card">
+        <div class="ct" id="enc2-det-title">Detail des encaissements</div>
+        <div class="tw"><table><thead><tr><th>Ticket</th><th>Date</th><th>Actes</th><th>Modalite</th><th>Par</th><th>Total</th></tr></thead><tbody id="enc2-table"></tbody></table></div>
+        <div class="pag" id="enc2-pag"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANNULATIONS -->
+  <div id="page-ann" class="page">
+    <div class="ph"><h2>Annulations</h2></div>
+    <div class="card">
+      <div class="ct">Annuler un ticket</div>
+      <div id="aok" class="as" style="display:none;"></div>
+      <div class="fb">
+        <div class="fg"><label>Patient</label><select id="apat"><option value="">Tous</option></select></div>
+        <div class="fg"><label>N Ticket</label><input id="atkt" placeholder="000001"></div>
+        <div style="display:flex;align-items:flex-end;"><button class="btn bp bsm" id="bsrch">Rechercher</button></div>
+      </div>
+      <div class="tw"><table><thead><tr><th>Ticket</th><th>Date</th><th>Patient</th><th>Total</th><th>Modalite</th><th>Par</th><th>Statut</th><th></th></tr></thead><tbody id="atbl"></tbody></table></div>
+      <div class="pag" id="ann-pag"></div>
+    </div>
+  </div>
+
+  <!-- MISE A JOUR PATIENTS -->
+  <div id="page-upd" class="page">
+    <div class="ph"><h2>Mise a jour des fiches patients</h2><p>Modifiez les informations d'un patient</p></div>
+    <div class="card">
+      <div class="ct">Rechercher un patient</div>
+      <div class="fg ac-wrap">
+        <label>Nom, Prenom, Telephone ou Ref. Orthalis</label>
+        <input type="text" id="upd-srch" placeholder="Tapez pour rechercher..." autocomplete="off">
+        <div class="ac-list" id="ac-upd" style="display:none;"></div>
+      </div>
+      <div class="fg"><select id="upd-pat"><option value="">-- Selectionnez un patient --</option></select></div>
+    </div>
+    <div id="upd-form" class="card" style="display:none;">
+      <div class="ct" id="upd-title">Modifier</div>
+      <div id="upd-ok" class="as" style="display:none;"></div>
+      <div id="upd-err" class="ae" style="display:none;"></div>
+      <div class="g2">
+        <div class="fg"><label>Reference dossier Orthalis</label><input id="upd-ortho" placeholder="REF-001"></div>
+        <div class="fg"><label>N de telephone</label><input id="upd-tel" placeholder="XX XXX XXX"></div>
+        <div class="fg"><label>Solde initial de migration (TND)</label><input type="number" id="upd-sol" step="0.001"></div>
+        <div class="fg"><label>Montant total de traitement (TND)</label><input type="number" id="upd-mtt" step="0.001" min="0"></div>
+      </div>
+      <button class="btn bp" id="btn-upd-pat">&#128190; Enregistrer</button>
+    </div>
+  </div>
+
+  <!-- CLOTURE PATIENTS -->
+  <div id="page-clo" class="page">
+    <div class="ph"><h2>Cloture des fiches patients</h2><p>Cloturez ou reactivez une fiche patient</p></div>
+    <div class="card">
+      <div class="ct">Cloturer une fiche</div>
+      <div id="clo-ok" class="as" style="display:none;"></div>
+      <div id="clo-err" class="ae" style="display:none;"></div>
+      <div class="fg ac-wrap">
+        <label>Rechercher (nom, prenom, telephone)</label>
+        <input type="text" id="clo-srch" placeholder="Tapez pour rechercher..." autocomplete="off">
+        <div class="ac-list" id="ac-clo" style="display:none;"></div>
+      </div>
+      <div class="fg"><select id="clo-pat"><option value="">-- Selectionnez un patient actif --</option></select></div>
+      <div id="clo-form" style="display:none;margin-top:4px;">
+        <div class="fg"><label>Motif de cloture</label>
+          <select id="clo-motif">
+            <option value="">-- Choisissez un motif --</option>
+            <option value="fin_traitement">Fin de traitement</option>
+            <option value="disparition">Disparition du patient</option>
+            <option value="autre">Autre motif</option>
+          </select>
+        </div>
+        <div class="fg" id="clo-autre-wrap" style="display:none;">
+          <label>Precisez le motif *</label>
+          <input type="text" id="clo-autre" placeholder="Decrivez le motif...">
+        </div>
+        <button class="btn bd" id="btn-clo">&#128274; Cloturer cette fiche</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">Fiches cloturees</div>
+      <div class="tw"><table><thead><tr><th>ID</th><th>Nom</th><th>Telephone</th><th>Motif</th><th>Date cloture</th><th></th></tr></thead><tbody id="clo-table"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- UTILISATEURS -->
+  <div id="page-usr" class="page">
+    <div class="ph"><h2>Utilisateurs</h2></div>
+    <div class="card">
+      <div class="ct">Creer un utilisateur</div>
+      <div id="uok" class="as" style="display:none;"></div>
+      <div id="uerr" class="ae" style="display:none;"></div>
+      <div class="g2">
+        <div class="fg"><label>Nom</label><input id="unom" class="inp-upper" placeholder="NOM"></div>
+        <div class="fg"><label>Prenom</label><input id="upre" class="inp-cap" placeholder="Prenom"></div>
+        <div class="fg"><label>Login</label><input id="ulog" placeholder="Login"></div>
+        <div class="fg"><label>Mot de passe</label><input type="password" id="upwd"></div>
+      </div>
+      <div class="fg" style="max-width:200px;"><label>Role</label><select id="urol"><option value="user">Utilisateur</option><option value="admin">Administrateur</option></select></div>
+      <button class="btn bp" id="bsusr">Creer</button>
+    </div>
+    <div class="card"><div class="ct" id="uttl">Utilisateurs</div>
+      <div class="tw"><table><thead><tr><th>Nom</th><th>Login</th><th>Role</th><th></th></tr></thead><tbody id="utbl"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- RAPPORT -->
+  <div id="page-rap" class="page">
+    <div class="ph"><h2>Rapport recapitulatif</h2></div>
+    <div class="card">
+      <div class="ct">Parametres</div>
+      <div class="fb">
+        <div class="fg"><label>Date debut</label><input type="date" id="rd1"></div>
+        <div class="fg"><label>Date fin</label><input type="date" id="rd2"></div>
+      </div>
+      <div class="brow">
+        <button class="btn bp" id="bgenr">Generer</button>
+        <button class="btn ba" id="brpdf" style="display:none;">Imprimer PDF</button>
+      </div>
+    </div>
+    <div id="rcont" style="display:none;"></div>
+  </div>
+
+  <!-- SAUVEGARDE -->
+  <div id="page-sav" class="page">
+    <div class="ph"><h2>Sauvegarde manuelle</h2><p>Exportez toutes les donnees</p></div>
+    <div id="savok" class="as" style="display:none;"></div>
+    <div id="saverr" class="ae" style="display:none;"></div>
+    <div class="card">
+      <div class="ct">Export complet</div>
+      <div class="g2" style="margin-bottom:16px;">
+        <div class="fg"><label>Inclure les tickets annules</label><select id="sav-incann"><option value="1">Oui</option><option value="0">Non</option></select></div>
+        <div class="fg"><label>Format</label><select id="sav-fmt"><option value="json">JSON</option><option value="csv">CSV</option></select></div>
+      </div>
+      <div class="brow">
+        <button class="btn bp" id="btn-sav-preview">&#128202; Apercu</button>
+        <button class="btn ba" id="btn-sav-export">&#128190; Telecharger</button>
+      </div>
+    </div>
+    <div class="card" id="sav-preview-card" style="display:none;">
+      <div class="ct">Apercu</div>
+      <div id="sav-preview-content"></div>
+    </div>
+  <!-- SUIVI GLOBAL PATIENTS -->
+  <div id="page-suivi" class="page">
+    <div class="ph"><h2>Suivi global des patients</h2><p>Vue d'ensemble financiere de tous les patients</p></div>
+    <div class="card">
+      <div class="ct">Filtres</div>
+      <div class="fb">
+        <div class="fg"><label>Statut</label><select id="suivi-stat"><option value="actif">Actifs uniquement</option><option value="tous">Tous</option><option value="cloture">Clotures</option></select></div>
+        <div class="fg"><label>Rechercher</label><input type="text" id="suivi-srch" placeholder="Nom, prenom, telephone..."></div>
+        <div style="display:flex;align-items:flex-end;gap:8px;padding-bottom:14px;">
+          <button class="btn bp bsm" id="btn-suivi">&#128200; Charger</button>
+          <button class="btn ba bsm" id="btn-suivi-print" style="display:none;">&#128424; Imprimer</button>
+        </div>
+      </div>
+    </div>
+    <div id="suivi-stats" class="g3" style="display:none;margin-bottom:18px;"></div>
+    <div class="card" id="suivi-res" style="display:none;">
+      <div class="ct" id="suivi-title">Resultats</div>
+      <div class="tw"><table><thead><tr><th>N Dossier</th><th>Nom</th><th>Tel</th><th style="text-align:right">Mtt Traitement</th><th style="text-align:right">Solde Mig.</th><th style="text-align:right">Enc. Traitement</th><th style="text-align:right">Restant</th><th style="text-align:center">Taux</th><th style="text-align:right">Consultation</th><th style="text-align:right">Divers actes</th><th style="text-align:right">Penalites</th><th>Statut</th></tr></thead><tbody id="suivi-tbody"></tbody><tfoot id="suivi-tfoot"></tfoot></table></div>
+      <div class="pag" id="suivi-pag"></div>
+    </div>
+  </div>
+
+  </div>
+
+  </div>
+</div>
+<script>
+var SB='https://kkspcxdawbsbyszqvvzw.supabase.co/rest/v1';
+var SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtrc3BjeGRhd2JzYnlzenF2dnp3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIzNjY3OTQsImV4cCI6MjA4Nzk0Mjc5NH0.p3cvdIsSTkUCpJN_OZInlH5N97ulIuy5Wx9KR45xwo4';
+var H={'apikey':SK,'Authorization':'Bearer '+SK,'Content-Type':'application/json','Prefer':'return=representation'};
+var ACTES=['Activation','Collage Inf et Sup','Pénalités','Livraison gouttières','Divers actes','Consultation'];
+var DIVERS_IDX=4;
+var ACTES_TRAIT=['Activation','Collage Inf et Sup','Livraison gouttières'];
+var ACTES_AUTRES=['Consultation','Divers actes','Pénalités'];
+var PMLBL={esp:'Especes',chq:'Cheque',cb:'Carte bancaire'};
+var CU=null,sPM=null,lastT=null,cfmFn=null,rapD=null;
+var allPats=[];
+var PG=10;
+var patFull=[],patPage=1,patSearch='';
+var consFull=[],consPage=1;
+var annFull=[],annPage=1;
+var enc2Full=[],enc2Page=1;
+var lastCreatedPatId=null;
+
+function g(id){return document.getElementById(id);}
+function fN(v){return parseFloat(v||0).toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3})+' TND';}
+function fD(d){return d?new Date(d+'T12:00:00').toLocaleDateString('fr-TN'):'--';}
+function pmB(pm){return pm==='esp'?'<span class="badge bgo">Especes</span>':pm==='chq'?'<span class="badge bbb">Cheque</span>':pm==='cb'?'<span class="badge bor">Carte</span>':(pm||'--');}
+function sL(v){g('lov').style.display=v?'flex':'none';}
+function show(id){var e=g(id);if(e)e.style.display='block';}
+function hide(id){var e=g(id);if(e)e.style.display='none';}
+function sOk(id,msg){var e=g(id);if(e){e.textContent=msg;show(id);setTimeout(function(){hide(id);},4000);}}
+function sErr(id,msg){var e=g(id);if(e){e.textContent=msg;show(id);}}
+function pad(n,l){return String(n).padStart(l,'0');}
+
+async function api(m,p,b){
+  var o={method:m,headers:H};
+  if(b)o.body=JSON.stringify(b);
+  var r=await fetch(SB+p,o);
+  if(r.status===204)return null;
+  var d=await r.json();
+  if(!r.ok)throw new Error(JSON.stringify(d));
+  return d;
+}
+function GET(p){return api('GET',p);}
+function POST(p,b){return api('POST',p,b);}
+function PATCH(p,b){return api('PATCH',p,b);}
+function DEL(p){return api('DELETE',p);}
+
+function askCfm(msg,fn){cfmFn=fn;var e=g('cmsg');if(e)e.textContent=msg;show('cmod');}
+function closeCfm(){hide('cmod');cfmFn=null;}
+
+function openSide(){var s=g('sidebar'),d=g('dov');if(s)s.classList.add('open');if(d)d.classList.add('open');}
+function closeSide(){var s=g('sidebar'),d=g('dov');if(s)s.classList.remove('open');if(d)d.classList.remove('open');}
+
+// Patient autocomplete helper
+function setupPatAC(inputId,listId,selectId,inclCloture){
+  var inp=g(inputId),lst=g(listId),sel=g(selectId);
+  if(!inp||!lst)return;
+  inp.addEventListener('input',function(){
+    var v=inp.value.trim().toLowerCase();
+    if(v.length<2){lst.style.display='none';return;}
+    var src=allPats.filter(function(p){
+      if(!inclCloture&&p.cloture)return false;
+      return (p.nom&&p.nom.toLowerCase().includes(v))||
+             (p.prenom&&p.prenom.toLowerCase().includes(v))||
+             (p.tel&&p.tel.includes(v))||
+             (p.ortho_ref&&p.ortho_ref.toLowerCase().includes(v));
+    }).slice(0,8);
+    if(!src.length){lst.style.display='none';return;}
+    var h='';
+    src.forEach(function(p){
+      h+='<div class="ac-item" data-id="'+p.id+'"><strong>'+p.nom+' '+p.prenom+'</strong><span style="color:#7a8a92;font-size:11px;margin-left:6px;">'+(p.tel||'')+(p.ortho_ref?' | '+p.ortho_ref:'')+(p.cloture?' [Cloture]':'')+'</span></div>';
+    });
+    lst.innerHTML=h;lst.style.display='block';
+    lst.querySelectorAll('.ac-item').forEach(function(item){
+      item.onclick=function(){
+        inp.value=item.querySelector('strong').textContent;
+        lst.style.display='none';
+        if(sel){sel.value=item.getAttribute('data-id');sel.dispatchEvent(new Event('change'));}
+      };
+    });
+  });
+  document.addEventListener('click',function(e){if(e.target!==inp&&e.target!==lst)lst.style.display='none';});
+}
+
+// Enc search
+function setupEncSearch(){
+  var inp=g('esrch'),lst=g('ac-enc'),sel=g('epat');
+  if(!inp||!lst||!sel)return;
+  inp.addEventListener('input',function(){
+    var v=inp.value.trim().toLowerCase();
+    if(v.length<2){lst.style.display='none';return;}
+    var src=allPats.filter(function(p){
+      if(p.cloture)return false;
+      return (p.nom&&p.nom.toLowerCase().includes(v))||
+             (p.prenom&&p.prenom.toLowerCase().includes(v))||
+             (p.tel&&p.tel.includes(v))||
+             (p.ortho_ref&&p.ortho_ref.toLowerCase().includes(v));
+    }).slice(0,8);
+    if(!src.length){lst.style.display='none';return;}
+    var h='';
+    src.forEach(function(p){
+      h+='<div class="ac-item" data-id="'+p.id+'"><strong>'+p.nom+' '+p.prenom+'</strong><span style="color:#7a8a92;font-size:11px;margin-left:6px;">'+(p.tel||'')+(p.ortho_ref?' | '+p.ortho_ref:'')+'</span></div>';
+    });
+    lst.innerHTML=h;lst.style.display='block';
+    lst.querySelectorAll('.ac-item').forEach(function(item){
+      item.onclick=function(){
+        inp.value=item.querySelector('strong').textContent;
+        lst.style.display='none';
+        sel.value=item.getAttribute('data-id');
+        loadPInfo();
+      };
+    });
+  });
+  document.addEventListener('click',function(e){if(e.target!==inp&&e.target!==lst)lst.style.display='none';});
+}
+
+function goPage(n){
+  closeSide();
+  ['enc','pat','cons','ann','upd','clo','usr','rap','sav','enc2','suivi'].forEach(function(p){hide('page-'+p);});
+  document.querySelectorAll('.ni').forEach(function(el){el.classList.remove('active');});
+  show('page-'+n);
+  var ni=g('n'+n);if(ni)ni.classList.add('active');
+  if(n==='enc')initEnc();
+  if(n==='pat')loadPatPage();
+  if(n==='cons')loadCPats();
+  if(n==='ann')loadAData();
+  if(n==='upd')loadUpdPats();
+  if(n==='clo')loadCloPats();
+  if(n==='usr')loadUsrs();
+  if(n==='enc2')loadEnc2Pats();
+}
+
+// LOGIN
+async function doLogin(){
+  var li=g('li').value.trim(),lp=g('lp').value.trim();
+  hide('lerr');
+  if(!li||!lp){sErr('lerr','Remplissez tous les champs.');show('lerr');return;}
+  sL(true);
+  try{
+    var users=await GET('/utilisateurs?select=*');
+    sL(false);
+    if(!Array.isArray(users)||!users.length){sErr('lerr','Erreur base de donnees.');show('lerr');return;}
+    var u=null;
+    for(var i=0;i<users.length;i++){if(users[i].login&&users[i].login.trim()===li&&users[i].password&&users[i].password.trim()===lp){u=users[i];break;}}
+    if(u){
+      CU=u;hide('lpage');g('app').style.display='flex';
+      g('tuser').textContent=u.prenom+' '+u.nom;
+      g('tbadge').textContent=u.role==='admin'?'Admin':'User';
+      g('duser').textContent=u.prenom+' '+u.nom;
+      if(u.role==='admin')show('admn');
+      allPats=await GET('/patients?select=*&order=nom');
+      buildActes();
+      goPage('enc');
+    }else{sErr('lerr','Identifiant ou mot de passe incorrect.');show('lerr');}
+  }catch(e){sL(false);sErr('lerr','Erreur: '+e.message);show('lerr');}
+}
+
+function doLogout(){
+  CU=null;sPM=null;lastT=null;rapD=null;allPats=[];
+  g('app').style.display='none';g('lpage').style.display='flex';
+  g('li').value='';g('lp').value='';hide('admn');
+}
+
+// ENCAISSEMENT
+async function initEnc(){
+  try{
+    allPats=await GET('/patients?select=*&order=nom');
+    var s=g('epat');
+    s.innerHTML='<option value="">-- Selectionnez --</option>';
+    allPats.filter(function(p){return !p.cloture;}).forEach(function(p){
+      s.innerHTML+='<option value="'+p.id+'">'+p.nom+' '+p.prenom+' ('+p.num+')</option>';
+    });
+    setupEncSearch();
+  }catch(e){}
+}
+
+async function loadPInfo(){
+  var id=g('epat').value;
+  if(!id){hide('pinfo');return;}
+  try{
+    var arr=await GET('/patients?id=eq.'+id);
+    if(arr&&arr[0]){
+      var p=arr[0];
+      if(p.cloture){sErr('eerr','Ce patient est clotureE. Aucun encaissement possible.');show('eerr');g('epat').value='';hide('pinfo');return;}
+      g('pinum').textContent=p.num||'--';
+      g('pinom').textContent=p.nom+' '+p.prenom;
+      g('pitel').textContent=p.tel||'--';
+      show('pinfo');hide('eerr');
+    }
+  }catch(e){}
+}
+
+function buildActes(){
+  var div=g('alist');if(!div)return;
+  var html='';
+  for(var i=0;i<ACTES.length;i++){
+    var descField=(i===DIVERS_IDX)?'<div id="dd'+i+'" style="display:none;width:100%;margin-top:8px;"><input type="text" id="adesc'+i+'" placeholder="Description obligatoire *" style="border-color:#c8965a;background:#fdf7ef;"></div>':'';
+    html+='<div class="ar" id="ar'+i+'"><input type="checkbox" id="ac'+i+'"><label for="ac'+i+'">'+ACTES[i]+'</label><input type="number" class="amt" id="am'+i+'" placeholder="0,000" step="0.001" min="0"><span style="font-size:11px;color:#7a8a92;font-weight:600;flex-shrink:0;">TND</span>'+descField+'</div>';
+  }
+  div.innerHTML=html;
+  for(var j=0;j<ACTES.length;j++){
+    (function(x){
+      var chk=g('ac'+x),amt=g('am'+x),row=g('ar'+x);
+      function toggle(checked){
+        if(!chk)return;
+        chk.checked=checked;
+        if(row)row.classList.toggle('sel',checked);
+        calcT();
+        if(x===DIVERS_IDX){
+          var dd=g('dd'+x);
+          if(dd)dd.style.display=checked?'block':'none';
+          if(!checked){var ad=g('adesc'+x);if(ad)ad.value='';}
+        }
+      }
+      if(chk)chk.addEventListener('change',function(){toggle(this.checked);});
+      if(amt){
+        amt.addEventListener('input',function(){calcT();});
+        amt.addEventListener('click',function(e){e.stopPropagation();});
+      }
+      if(row){
+        row.addEventListener('click',function(e){
+          var tag=e.target.tagName.toUpperCase();
+          if(tag==='INPUT'||tag==='LABEL')return;
+          toggle(!chk.checked);
+        });
+      }
+    })(j);
+  }
+}
+
+function calcT(){
+  var t=0;
+  for(var i=0;i<ACTES.length;i++){var c=g('ac'+i);if(c&&c.checked)t+=parseFloat((g('am'+i)||{value:0}).value||0);}
+  var tv=g('tval');if(tv)tv.textContent=fN(t);
+}
+
+function setPM(v){sPM=v;['esp','chq','cb'].forEach(function(p){var e=g('pm'+p);if(e)e.classList.toggle('sel',p===v);});hide('pmerr');}
+
+function resetEnc(){
+  var ep=g('epat');if(ep)ep.value='';
+  var es=g('esrch');if(es)es.value='';
+  hide('pinfo');
+  for(var i=0;i<ACTES.length;i++){
+    var c=g('ac'+i),a=g('am'+i),r=g('ar'+i);
+    if(c)c.checked=false;if(a)a.value='';if(r)r.classList.remove('sel');
+    if(i===DIVERS_IDX){var dd=g('dd'+i);if(dd)dd.style.display='none';var ad=g('adesc'+i);if(ad)ad.value='';}
+  }
+  calcT();sPM=null;
+  ['esp','chq','cb'].forEach(function(p){var e=g('pm'+p);if(e)e.classList.remove('sel');});
+  hide('pmerr');
+}
+
+async function saveEnc(){
+  var pid=g('epat').value;
+  hide('eerr');
+  if(!pid){sErr('eerr','Selectionnez un patient.');show('eerr');return;}
+  var actes=[];
+  for(var i=0;i<ACTES.length;i++){
+    var chk=g('ac'+i);
+    if(chk&&chk.checked){
+      var obj={nom:ACTES[i],montant:parseFloat((g('am'+i)||{value:0}).value||0)};
+      if(i===DIVERS_IDX){
+        var desc=g('adesc'+i)?g('adesc'+i).value.trim():'';
+        if(!desc){sErr('eerr','La description est obligatoire pour "Divers actes".');show('eerr');return;}
+        obj.description=desc;obj.nom='Divers actes';
+      }
+      actes.push(obj);
+    }
+  }
+  if(!actes.length){sErr('eerr','Cochez au moins un acte.');show('eerr');return;}
+  for(var vi=0;vi<actes.length;vi++){
+    if(!actes[vi].montant||parseFloat(actes[vi].montant)<=0){
+      sErr('eerr','Le montant de "'+actes[vi].nom+'" doit etre superieur a 0.');show('eerr');return;
+    }
+  }
+  if(!sPM){show('pmerr');return;}
+  sL(true);
+  try{
+    var pa=await GET('/patients?id=eq.'+pid);
+    var pat=pa&&pa[0]?pa[0]:null;
+    if(!pat)throw new Error('Patient introuvable');
+    if(pat.cloture)throw new Error('Patient clotureE, encaissement impossible');
+    var cfg=await GET('/config?key=eq.ticket_seq&select=value');
+    var seq=parseInt(cfg&&cfg[0]?cfg[0].value:'1');
+    var total=0;for(var j=0;j<actes.length;j++)total+=actes[j].montant;
+    var enc={id:Date.now(),ticket:seq,date:new Date().toISOString().split('T')[0],date_time:new Date().toISOString(),patient_id:parseInt(pid),patient_nom:pat.nom+' '+pat.prenom,patient_num:pat.num,actes:actes,total:total,modalite:sPM,user_login:CU.login,user_nom:CU.prenom+' '+CU.nom,annule:false,annule_par:null,annule_date:null};
+    await POST('/encaissements',enc);
+    await PATCH('/config?key=eq.ticket_seq',{value:String(seq+1)});
+    lastT={seq:seq,pat:pat,actes:actes,total:total,modalite:sPM};
+    sL(false);sOk('eok','Ticket N'+pad(seq,6)+' enregistre.');
+    show('btkt');resetEnc();
+  }catch(e){sL(false);sErr('eerr','Erreur: '+e.message);show('eerr');}
+}
+
+function printTkt(){
+  if(!lastT)return;
+  var s=lastT,now=new Date(),rows='';
+  for(var i=0;i<s.actes.length;i++)rows+='<tr><td>'+s.actes[i].nom+(s.actes[i].description?' ('+s.actes[i].description+')':'')+'</td><td style="text-align:right">'+fN(s.actes[i].montant)+'</td></tr>';
+  var h='<!DOCTYPE html><html><head><meta charset="UTF-8"><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:Courier New,monospace;width:80mm;margin:0 auto;padding:8mm 4mm;font-size:11px;}h1{text-align:center;font-size:15px;}.sub{text-align:center;font-size:10px;color:#555;margin-bottom:8px;}.sep{border:none;border-top:1px dashed #999;margin:6px 0;}.row{display:flex;justify-content:space-between;margin-bottom:3px;}table{width:100%;border-collapse:collapse;}th{text-align:left;border-bottom:1px solid #333;padding:2px 0;font-size:10px;}td{padding:2px 0;}.tr td{border-top:2px solid #000;font-weight:bold;font-size:13px;}.foot{text-align:center;font-size:9px;color:#777;margin-top:10px;}@media print{@page{size:80mm auto;margin:0;}}</style></head><body>';
+  h+='<h1>Orthodontic Studio</h1><p class="sub">Cabinet Orthodontie</p><hr class="sep">';
+  h+='<div class="row"><span><b>Ticket:</b></span><span>'+pad(s.seq,6)+'</span></div>';
+  h+='<div class="row"><span><b>Date:</b></span><span>'+now.toLocaleDateString('fr-TN')+' '+now.toLocaleTimeString('fr-TN',{hour:'2-digit',minute:'2-digit'})+'</span></div>';
+  h+='<div class="row"><span><b>Patient:</b></span><span>'+s.pat.nom+' '+s.pat.prenom+'</span></div>';
+  h+='<div class="row"><span><b>Dossier:</b></span><span>'+s.pat.num+'</span></div><hr class="sep">';
+  h+='<table><thead><tr><th>Acte</th><th>Montant</th></tr></thead><tbody>'+rows+'<tr class="tr"><td>TOTAL</td><td style="text-align:right">'+fN(s.total)+'</td></tr></tbody></table><hr class="sep">';
+  h+='<div class="row"><span><b>Modalite:</b></span><span>'+PMLBL[s.modalite]+'</span></div>';
+  h+='<p class="foot">Merci de votre confiance</p></body></html>';
+  oP(h);
+}
+
+function oP(html){
+  var w=window.open('','_blank','width=500,height=700');
+  if(!w){alert('Autorisez les popups.');return;}
+  w.document.write(html);w.document.close();
+  w.onload=function(){w.print();};
+}
+
+// PATIENTS
+async function loadPatPage(){
+  sL(true);
+  try{
+    var res=await GET('/patients?select=*&order=num');
+    allPats=res;
+    sL(false);
+    var nextId=res.length+1;
+    var pidEl=g('ppid');if(pidEl)pidEl.value='P-'+pad(nextId,3);
+    patFull=res;renderPatTable();
+  }catch(e){sL(false);}
+}
+
+function renderPatTable(){
+  var filtered=patSearch?patFull.filter(function(p){
+    var s=patSearch.toLowerCase();
+    return (p.nom&&p.nom.toLowerCase().includes(s))||(p.prenom&&p.prenom.toLowerCase().includes(s))||(p.num&&p.num.toLowerCase().includes(s))||(p.tel&&p.tel.includes(s));
+  }):patFull;
+  var total=filtered.length;
+  var pages=Math.max(1,Math.ceil(total/PG));
+  if(patPage>pages)patPage=1;
+  var start=(patPage-1)*PG,end=Math.min(start+PG,total),slice=filtered.slice(start,end);
+  var ttl=g('patttl');if(ttl)ttl.textContent='Patients ('+total+')';
+  var h='';
+  slice.forEach(function(p){
+    var statut=p.cloture?'<span class="badge brr">Clotureé</span>':'<span class="badge bgo">Actif</span>';
+    h+='<tr><td><span class="badge bbb">'+p.num+'</span></td><td style="font-size:12px;color:#7a8a92;">'+(p.ortho_ref||'--')+'</td><td><strong>'+p.nom+' '+p.prenom+'</strong></td><td>'+(p.tel||'--')+'</td><td>'+fN(p.solde)+'</td><td>'+fN(p.montant_traitement)+'</td><td>'+statut+'</td></tr>';
+  });
+  var tb=g('ptbl');if(tb)tb.innerHTML=h||'<tr><td colspan="7" style="text-align:center;color:#7a8a92;padding:20px;">Aucun patient</td></tr>';
+  renderPag('pat-pag',pages,patPage,function(p){patPage=p;renderPatTable();});
+}
+
+function renderPag(id,pages,cur,fn){
+  var el=g(id);if(!el)return;
+  if(pages<=1){el.innerHTML='';return;}
+  var h='<button id="'+id+'-prev" '+(cur<=1?'disabled':'')+'>&#8592;</button>';
+  var s2=Math.max(1,cur-2),e2=Math.min(pages,cur+2);
+  if(s2>1)h+='<button onclick="rpg(\''+id+'\',1)">1</button>'+(s2>2?'<span class="pinfo">...</span>':'');
+  for(var i=s2;i<=e2;i++)h+='<button class="'+(i===cur?'active':'')+'" onclick="rpg(\''+id+'\','+i+')">'+i+'</button>';
+  if(e2<pages)h+=(e2<pages-1?'<span class="pinfo">...</span>':'')+'<button onclick="rpg(\''+id+'\','+pages+')">'+pages+'</button>';
+  h+='<button id="'+id+'-next" '+(cur>=pages?'disabled':'')+'>&#8594;</button>';
+  h+='<span class="pinfo">Page '+cur+'/'+pages+'</span>';
+  el.innerHTML=h;
+  var prev=g(id+'-prev'),next=g(id+'-next');
+  if(prev)prev.onclick=function(){if(cur>1)fn(cur-1);};
+  if(next)next.onclick=function(){if(cur<pages)fn(cur+1);};
+  window._pagFns=window._pagFns||{};
+  window._pagFns[id]=fn;
+}
+window.rpg=function(id,p){if(window._pagFns&&window._pagFns[id])window._pagFns[id](p);};
+
+async function savePat(){
+  var num=(g('ppid')||{value:''}).value.trim();
+  var ortho=(g('portho')||{value:''}).value.trim();
+  var nom=(g('pnom')||{value:''}).value.trim().toUpperCase();
+  var preRaw=(g('ppre')||{value:''}).value.trim();
+  var pre=preRaw.length>0?preRaw.charAt(0).toUpperCase()+preRaw.slice(1).toLowerCase():'';
+  var tel=(g('ptel')||{value:''}).value.trim();
+  var mtt=parseFloat((g('pmtt')||{value:0}).value||0);
+  hide('perr');
+  if(!nom||!pre){sErr('perr','Nom et Prenom obligatoires.');show('perr');return;}
+  if(!tel){sErr('perr','Le telephone est obligatoire.');show('perr');return;}
+  if(!mtt||mtt<=0){sErr('perr','Le montant total de traitement est obligatoire.');show('perr');return;}
+  sL(true);
+  try{
+    var all=await GET('/patients?select=num,tel');
+    if(all.find(function(p){return p.num===num;})){sL(false);sErr('perr','Cet ID patient existe deja.');show('perr');return;}
+    if(all.find(function(p){return p.tel===tel;})){sL(false);sErr('perr','Ce telephone existe deja.');show('perr');return;}
+    if(ortho){
+      try{
+        var allO=await GET('/patients?select=ortho_ref');
+        if(allO.find(function(p){return p.ortho_ref&&p.ortho_ref===ortho;})){sL(false);sErr('perr','Cette reference Orthalis existe deja.');show('perr');return;}
+      }catch(ignored){}
+    }
+    var patData={id:Date.now(),num:num,nom:nom,prenom:pre,tel:tel,solde:parseFloat((g('psol')||{value:0}).value||0),montant_traitement:mtt};
+    if(ortho)patData.ortho_ref=ortho;
+    try{await POST('/patients',patData);}
+    catch(e2){
+      if(e2.message&&e2.message.indexOf('ortho_ref')>=0){delete patData.ortho_ref;await POST('/patients',patData);}
+      else throw e2;
+    }
+    lastCreatedPatId=patData.id;
+    allPats=await GET('/patients?select=*&order=nom');
+    sL(false);sOk('pok','Patient enregistre. ID: '+num);
+    show('bspat-enc');
+    g('portho').value='';g('pnom').value='';g('ppre').value='';g('ptel').value='';g('psol').value='';g('pmtt').value='';
+    hide('ac-nom');hide('ac-pre');
+    loadPatPage();
+  }catch(e){sL(false);sErr('perr','Erreur: '+e.message);show('perr');}
+}
+
+function setupPatFormAC(inputId,listId,field){
+  var inp=g(inputId),lst=g(listId);
+  if(!inp||!lst)return;
+  inp.addEventListener('input',function(){
+    var v=inp.value.trim().toLowerCase();
+    if(v.length<2){lst.style.display='none';return;}
+    var matches=allPats.filter(function(p){
+      return (p.nom&&p.nom.toLowerCase().includes(v))||(p.prenom&&p.prenom.toLowerCase().includes(v));
+    }).slice(0,8);
+    if(!matches.length){lst.style.display='none';return;}
+    var h='';
+    matches.forEach(function(p){
+      h+='<div class="ac-item" data-nom="'+p.nom+'" data-pre="'+p.prenom+'"><strong>'+p.nom+' '+p.prenom+'</strong><span style="color:#7a8a92;font-size:11px;margin-left:6px;">('+p.num+')</span></div>';
+    });
+    lst.innerHTML=h;lst.style.display='block';
+    lst.querySelectorAll('.ac-item').forEach(function(item){
+      item.onclick=function(){
+        sErr('perr','Attention: patient similaire existe -- '+item.getAttribute('data-nom')+' '+item.getAttribute('data-pre')+'. Verifiez avant de creer.');show('perr');
+        lst.style.display='none';
+      };
+    });
+  });
+  document.addEventListener('click',function(e){if(e.target!==inp)lst.style.display='none';});
+}
+
+// CONSULTATION
+async function loadCPats(){
+  try{
+    var ps=await GET('/patients?select=id,nom,prenom&order=nom');
+    var o='<option value="">Tous</option>';
+    ps.forEach(function(p){o+='<option value="'+p.id+'">'+p.nom+' '+p.prenom+'</option>';});
+    g('fpat').innerHTML=o;
+    var ao='<option value="">Tous</option>';
+    ACTES.forEach(function(a){ao+='<option>'+a+'</option>';});
+    g('fact').innerHTML=ao;
+    var us=await GET('/utilisateurs?select=login,nom,prenom&order=nom');
+    var uo='<option value="">Tous</option>';
+    us.forEach(function(u){uo+='<option value="'+u.login+'">'+u.prenom+' '+u.nom+'</option>';});
+    g('fusr').innerHTML=uo;
+  }catch(e){}
+}
+
+async function runFilter(){
+  var d1=g('fd1').value,d2=g('fd2').value,m1=g('fm1').value,m2=g('fm2').value;
+  var pid=g('fpat').value,acte=g('fact').value,mod=g('fmod').value,usr=g('fusr').value,stat=g('fstat').value;
+  sL(true);
+  try{
+    if(pid){
+      var pa=await GET('/patients?id=eq.'+pid);var pat=pa&&pa[0];
+      if(pat){
+        var ep=await GET('/encaissements?patient_id=eq.'+pid+'&annule=eq.false&select=total');
+        var app=0;ep.forEach(function(e){app+=parseFloat(e.total);});
+        var csumv=g('csumv');
+        if(csumv)csumv.innerHTML='<div class="sc"><div class="sl">Solde initial</div><div class="sv">'+fN(pat.solde)+'</div></div><div class="sc"><div class="sl">Encaissements</div><div class="sv">'+fN(app)+'</div></div><div class="sc" style="background:#1a3a4a;border-color:#1a3a4a;"><div class="sl" style="color:rgba(255,255,255,.7)">Total global</div><div class="sv" style="color:#fff;font-size:17px;">'+fN((pat.solde||0)+app)+'</div></div>';
+        show('csum');
+      }
+    }else{hide('csum');}
+    var q='/encaissements?select=*&annule=eq.false';
+    if(d1)q+='&date=gte.'+d1;if(d2)q+='&date=lte.'+d2;
+    if(m1)q+='&total=gte.'+m1;if(m2)q+='&total=lte.'+m2;
+    if(pid)q+='&patient_id=eq.'+pid;
+    if(mod)q+='&modalite=eq.'+mod;
+    if(usr)q+='&user_login=eq.'+encodeURIComponent(usr);
+    q+='&order=ticket.desc';
+    var data=await GET(q);
+    if(acte)data=data.filter(function(e){return e.actes&&e.actes.some(function(a){return a.nom===acte;});});
+    if(stat){
+      var cloIds=allPats.filter(function(p){return p.cloture;}).map(function(p){return p.id;});
+      if(stat==='cloture')data=data.filter(function(e){return cloIds.indexOf(e.patient_id)>=0;});
+      if(stat==='actif')data=data.filter(function(e){return cloIds.indexOf(e.patient_id)<0;});
+    }
+    sL(false);
+    consFull=data;consPage=1;
+    var tot=0;data.forEach(function(e){tot+=parseFloat(e.total);});
+    var cstat=g('cstat');
+    if(cstat){
+      cstat.innerHTML='<div class="sc"><div class="sl">Tickets</div><div class="sv">'+data.length+'</div></div><div class="sc"><div class="sl">Total encaisse</div><div class="sv" style="font-size:17px;">'+fN(tot)+'</div></div><div class="sc"><div class="sl">Moyenne</div><div class="sv" style="font-size:17px;">'+(data.length?fN(tot/data.length):'--')+'</div></div>';
+      show('cstat');
+    }
+    renderConsTable(tot);show('cres');
+    var bcpdf=g('bcpdf');if(bcpdf)bcpdf.style.display=data.length?'inline-flex':'none';
+  }catch(e){sL(false);alert('Erreur: '+e.message);}
+}
+
+function renderConsTable(tot){
+  var data=consFull,total=tot||0;
+  if(!tot){total=0;data.forEach(function(e){total+=parseFloat(e.total);});}
+  var pages=Math.max(1,Math.ceil(data.length/PG));
+  if(consPage>pages)consPage=1;
+  var start=(consPage-1)*PG,end=Math.min(start+PG,data.length),slice=data.slice(start,end);
+  var ctl=g('crestl');if(ctl)ctl.textContent='Resultats ('+data.length+')';
+  var rows='';
+  slice.forEach(function(e){
+    var at='';
+    if(e.actes)e.actes.forEach(function(a){at+=a.nom+(a.description?' ('+a.description+')':'')+': <strong>'+fN(a.montant)+'</strong><br>';});
+    rows+='<tr><td><span class="badge bbb">'+pad(e.ticket,6)+'</span></td><td>'+fD(e.date)+'</td><td>'+e.patient_nom+'</td><td style="font-size:11px;line-height:1.8;">'+at+'</td><td>'+pmB(e.modalite)+'</td><td style="font-size:12px;">'+(e.user_nom||'--')+'</td><td><strong>'+fN(e.total)+'</strong></td></tr>';
+  });
+  var ctbl=g('ctbl');if(ctbl)ctbl.innerHTML=rows||'<tr><td colspan="7" style="text-align:center;color:#7a8a92;padding:20px;">Aucun resultat</td></tr>';
+  var cf=g('cfoot');if(cf)cf.innerHTML=data.length?'<tr style="background:#e8f0f5;"><td colspan="6" style="padding:10px 11px;font-weight:700;text-align:right;">TOTAL ENCAISSE</td><td style="padding:10px 11px;font-weight:700;font-size:14px;color:#1a3a4a;">'+fN(total)+'</td></tr>':'';
+  renderPag('cons-pag',pages,consPage,function(p){consPage=p;renderConsTable();});
+}
+
+function printCons(){
+  var tot=0;consFull.forEach(function(e){tot+=parseFloat(e.total);});
+  var allRows='';
+  consFull.forEach(function(e){
+    var at='';if(e.actes)e.actes.forEach(function(a){at+=a.nom+(a.description?' ('+a.description+')':'')+': '+fN(a.montant)+'\n';});
+    allRows+='<tr><td>'+pad(e.ticket,6)+'</td><td>'+fD(e.date)+'</td><td>'+e.patient_nom+'</td><td style="white-space:pre-line;font-size:8px;">'+at+'</td><td>'+(PMLBL[e.modalite]||'--')+'</td><td>'+(e.user_nom||'--')+'</td><td style="text-align:right">'+fN(e.total)+'</td></tr>';
+  });
+  var cstatHtml=g('cstat')?g('cstat').innerHTML:'';
+  var h='<!DOCTYPE html><html><head><meta charset="UTF-8"><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:Arial,sans-serif;font-size:10px;padding:10mm;}.hbar{background:#1a3a4a;color:#fff;padding:10px 14px;border-radius:6px;margin-bottom:12px;}.stats{display:flex;gap:8px;margin-bottom:10px;}.sc{flex:1;border:1px solid #e0d8ce;border-radius:5px;padding:6px 10px;background:#faf7f3;}.sl{font-size:8px;text-transform:uppercase;color:#7a8a92;}.sv{font-size:13px;font-weight:bold;color:#1a3a4a;}table{width:100%;border-collapse:collapse;}th{background:#1a3a4a;color:#fff;padding:4px 6px;font-size:8px;}td{padding:4px 6px;border-bottom:1px solid #e0d8ce;}@media print{@page{size:A4;margin:8mm;}body{padding:0;}}</style></head><body>';
+  h+='<div class="hbar"><h1 style="font-size:14px;">Orthodontic Studio - Consultation</h1><p style="font-size:9px;opacity:.7;">Genere le '+new Date().toLocaleDateString('fr-TN')+'</p></div>';
+  h+='<div class="stats">'+cstatHtml+'</div>';
+  h+='<table><thead><tr><th>Ticket</th><th>Date</th><th>Patient</th><th>Actes</th><th>Modalite</th><th>Par</th><th>Total</th></tr></thead><tbody>'+allRows+'<tr style="font-weight:bold;background:#e8f0f5;"><td colspan="6" style="padding:6px;text-align:right;">TOTAL</td><td style="padding:6px;text-align:right;">'+fN(tot)+'</td></tr></tbody></table></body></html>';
+  oP(h);
+}
+
+// ENCOURS PATIENT
+async function loadEnc2Pats(){
+  try{
+    allPats=await GET('/patients?select=*&order=nom');
+    var sel=g('enc2-pat');
+    if(!sel)return;
+    sel.innerHTML='<option value="">-- Selectionnez --</option>';
+    allPats.filter(function(p){return !p.cloture;}).forEach(function(p){
+      sel.innerHTML+='<option value="'+p.id+'">'+p.nom+' '+p.prenom+' ('+p.num+')</option>';
+    });
+    setupPatAC('enc2-srch','ac-enc2','enc2-pat',false);
+  }catch(e){}
+}
+
+async function showEncours(){
+  var pid=g('enc2-pat').value;
+  if(!pid){alert('Selectionnez un patient.');return;}
+  var d1=g('enc2-d1').value,d2=g('enc2-d2').value;
+  sL(true);
+  try{
+    var parr=await GET('/patients?id=eq.'+pid);
+    var pat=parr&&parr[0];
+    if(!pat){sL(false);alert('Patient introuvable.');return;}
+    var q='/encaissements?select=*&patient_id=eq.'+pid+'&annule=eq.false';
+    if(d1)q+='&date=gte.'+d1;if(d2)q+='&date=lte.'+d2;
+    q+='&order=ticket.desc';
+    var encs=await GET(q);
+    sL(false);
+    var mtt=parseFloat(pat.montant_traitement||0);
+    var soldeMig=parseFloat(pat.solde||0);
+    var encTraitActes=0;
+    var encAutres={};
+    ACTES_AUTRES.forEach(function(a){encAutres[a]=0;});
+    encs.forEach(function(e){
+      (e.actes||[]).forEach(function(a){
+        if(ACTES_TRAIT.indexOf(a.nom)>=0)encTraitActes+=parseFloat(a.montant||0);
+        if(encAutres[a.nom]!==undefined)encAutres[a.nom]+=parseFloat(a.montant||0);
+      });
+    });
+    var encTrait=encTraitActes+soldeMig; // inclut solde de migration
+    var restant=mtt-encTrait;
+    var pct=mtt>0?Math.min(100,Math.round(encTrait/mtt*100)):0;
+    // Store for print
+    window._enc2Data={pat:pat,mtt:mtt,soldeMig:soldeMig,encTraitActes:encTraitActes,encTrait:encTrait,restant:restant,pct:pct,encAutres:encAutres,encs:encs,d1:d1,d2:d2};
+    var pn=g('enc2-patname');if(pn)pn.textContent='Recapitulatif -- '+pat.nom+' '+pat.prenom+' ('+pat.num+')';
+    var em=g('enc2-mtt');if(em)em.textContent=fN(mtt);
+    var ee=g('enc2-enc');if(ee)ee.textContent=fN(encTrait)+(soldeMig>0?' (dont '+fN(soldeMig)+' solde migration)':'');
+    var er=g('enc2-rest');if(er)er.textContent=fN(Math.max(0,restant));
+    var eb=g('enc2-bar');if(eb)eb.style.width=pct+'%';
+    var ep=g('enc2-pct');if(ep)ep.textContent=pct+'% encaisse';
+    var ea=g('enc2-autres');
+    if(ea){
+      var ah='';
+      ACTES_AUTRES.forEach(function(a){ah+='<div class="sc"><div class="sl">'+a+'</div><div class="sv" style="font-size:16px;">'+fN(encAutres[a])+'</div></div>';});
+      ea.innerHTML=ah;
+    }
+    enc2Full=encs;enc2Page=1;
+    renderEnc2Table();
+    show('enc2-result');
+    var bprint=g('btn-enc2-print');if(bprint)bprint.style.display='inline-flex';
+  }catch(e){sL(false);alert('Erreur: '+e.message);}
+}
+
+function renderEnc2Table(){
+  var data=enc2Full;
+  var pages=Math.max(1,Math.ceil(data.length/PG));
+  if(enc2Page>pages)enc2Page=1;
+  var start=(enc2Page-1)*PG,end=Math.min(start+PG,data.length),slice=data.slice(start,end);
+  var dt=g('enc2-det-title');if(dt)dt.textContent='Detail des encaissements ('+data.length+')';
+  var rows='';
+  slice.forEach(function(e){
+    var at='';
+    (e.actes||[]).forEach(function(a){at+=a.nom+(a.description?' ('+a.description+')':'')+': <strong>'+fN(a.montant)+'</strong><br>';});
+    rows+='<tr><td><span class="badge bbb">'+pad(e.ticket,6)+'</span></td><td>'+fD(e.date)+'</td><td style="font-size:11px;line-height:1.8;">'+at+'</td><td>'+pmB(e.modalite)+'</td><td style="font-size:12px;">'+(e.user_nom||'--')+'</td><td><strong>'+fN(e.total)+'</strong></td></tr>';
+  });
+  var tb=g('enc2-table');if(tb)tb.innerHTML=rows||'<tr><td colspan="6" style="text-align:center;color:#7a8a92;padding:20px;">Aucun encaissement</td></tr>';
+  renderPag('enc2-pag',pages,enc2Page,function(p){enc2Page=p;renderEnc2Table();});
+}
+
+// ANNULATIONS
+async function loadAData(){
+  try{
+    var ps=await GET('/patients?select=id,nom,prenom&order=nom');
+    var o='<option value="">Tous</option>';
+    ps.forEach(function(p){o+='<option value="'+p.id+'">'+p.nom+' '+p.prenom+'</option>';});
+    var ap=g('apat');if(ap)ap.innerHTML=o;
+    searchAnn();
+  }catch(e){}
+}
+
+async function searchAnn(){
+  sL(true);
+  try{
+    var pid=(g('apat')||{value:''}).value,tkt=(g('atkt')||{value:''}).value.trim();
+    var q='/encaissements?select=*&order=ticket.desc';
+    if(pid)q+='&patient_id=eq.'+pid;
+    if(tkt)q+='&ticket=eq.'+parseInt(tkt);
+    annFull=await GET(q);annPage=1;
+    sL(false);renderAnnTable();
+  }catch(e){sL(false);}
+}
+
+function renderAnnTable(){
+  var data=annFull;
+  var pages=Math.max(1,Math.ceil(data.length/PG));
+  if(annPage>pages)annPage=1;
+  var start=(annPage-1)*PG,end=Math.min(start+PG,data.length),slice=data.slice(start,end);
+  var tb=g('atbl');
+  if(!data.length){if(tb)tb.innerHTML='<tr><td colspan="8" style="text-align:center;color:#7a8a92;padding:20px;">Aucun ticket</td></tr>';var pg=g('ann-pag');if(pg)pg.innerHTML='';return;}
+  var h='';
+  slice.forEach(function(e){
+    h+='<tr class="'+(e.annule?'ann':'')+'"><td><span class="badge bbb">'+pad(e.ticket,6)+'</span></td><td>'+fD(e.date)+'</td><td>'+e.patient_nom+'</td><td>'+fN(e.total)+'</td><td>'+(PMLBL[e.modalite]||'--')+'</td><td style="font-size:12px;">'+(e.user_nom||'--')+'</td><td>'+(e.annule?'<span class="badge brr">Annule</span>':'<span class="badge bgo">Actif</span>')+'</td><td>'+(e.annule?'':'<button class="btn bd bsm annbtn" data-id="'+e.id+'">Annuler</button>')+'</td></tr>';
+  });
+  if(tb)tb.innerHTML=h;
+  if(tb)tb.querySelectorAll('.annbtn').forEach(function(btn){btn.onclick=function(){doAnn(btn.getAttribute('data-id'));};});
+  renderPag('ann-pag',pages,annPage,function(p){annPage=p;renderAnnTable();});
+}
+
+function doAnn(id){
+  askCfm('Annuler ce ticket ? Action irreversible.',async function(){
+    sL(true);
+    try{
+      await PATCH('/encaissements?id=eq.'+id,{annule:true,annule_par:CU.prenom+' '+CU.nom,annule_date:new Date().toISOString()});
+      sL(false);sOk('aok','Ticket annule.');searchAnn();
+    }catch(e){sL(false);alert('Erreur: '+e.message);}
+  });
+}
+
+// MISE A JOUR PATIENTS
+var updPatId=null;
+async function loadUpdPats(){
+  try{
+    allPats=await GET('/patients?select=*&order=nom');
+    var sel=g('upd-pat');
+    if(!sel)return;
+    sel.innerHTML='<option value="">-- Selectionnez --</option>';
+    allPats.filter(function(p){return !p.cloture;}).forEach(function(p){
+      sel.innerHTML+='<option value="'+p.id+'">'+p.nom+' '+p.prenom+' ('+p.num+')</option>';
+    });
+    setupPatAC('upd-srch','ac-upd','upd-pat',false);
+  }catch(e){}
+}
+
+async function loadUpdForm(){
+  var id=(g('upd-pat')||{value:''}).value;
+  if(!id){hide('upd-form');updPatId=null;return;}
+  updPatId=id;
+  try{
+    var arr=await GET('/patients?id=eq.'+id);
+    if(arr&&arr[0]){
+      var p=arr[0];
+      var ut=g('upd-title');if(ut)ut.textContent='Modifier: '+p.nom+' '+p.prenom;
+      var uo=g('upd-ortho');if(uo)uo.value=p.ortho_ref||'';
+      var utel=g('upd-tel');if(utel)utel.value=p.tel||'';
+      var usol=g('upd-sol');if(usol)usol.value=p.solde||0;
+      var umtt=g('upd-mtt');if(umtt)umtt.value=p.montant_traitement||0;
+      show('upd-form');hide('upd-err');hide('upd-ok');
+    }
+  }catch(e){}
+}
+
+async function saveUpdPat(){
+  if(!updPatId)return;
+  var ortho=(g('upd-ortho')||{value:''}).value.trim();
+  var tel=(g('upd-tel')||{value:''}).value.trim();
+  var sol=parseFloat((g('upd-sol')||{value:0}).value||0);
+  var mtt=parseFloat((g('upd-mtt')||{value:0}).value||0);
+  hide('upd-err');
+  sL(true);
+  try{
+    var upd={tel:tel,solde:sol,montant_traitement:mtt};
+    if(ortho)upd.ortho_ref=ortho;
+    await PATCH('/patients?id=eq.'+updPatId,upd);
+    allPats=await GET('/patients?select=*&order=nom');
+    sL(false);sOk('upd-ok','Fiche patient mise a jour.');
+  }catch(e){sL(false);sErr('upd-err','Erreur: '+e.message);show('upd-err');}
+}
+
+// CLOTURE PATIENTS
+async function loadCloPats(){
+  try{
+    allPats=await GET('/patients?select=*&order=nom');
+    var sel=g('clo-pat');
+    if(!sel)return;
+    sel.innerHTML='<option value="">-- Selectionnez un patient actif --</option>';
+    allPats.filter(function(p){return !p.cloture;}).forEach(function(p){
+      sel.innerHTML+='<option value="'+p.id+'">'+p.nom+' '+p.prenom+' ('+p.num+')</option>';
+    });
+    setupPatAC('clo-srch','ac-clo','clo-pat',false);
+    renderCloTable();
+  }catch(e){}
+}
+
+function renderCloTable(){
+  var clos=allPats.filter(function(p){return p.cloture;});
+  var tb=g('clo-table');if(!tb)return;
+  if(!clos.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;color:#7a8a92;padding:20px;">Aucune fiche cloturee</td></tr>';return;}
+  var h='';
+  clos.forEach(function(p){
+    var m=p.cloture_motif==='fin_traitement'?'Fin de traitement':p.cloture_motif==='disparition'?'Disparition':p.cloture_autre||p.cloture_motif||'--';
+    h+='<tr><td><span class="badge bbb">'+p.num+'</span></td><td><strong>'+p.nom+' '+p.prenom+'</strong></td><td>'+(p.tel||'--')+'</td><td style="font-size:12px;">'+m+'</td><td style="font-size:12px;">'+(p.cloture_date?fD(p.cloture_date.split('T')[0]):'--')+'</td><td style="display:flex;gap:6px;"><button class="btn bgn bsm reactbtn" data-id="'+p.id+'">&#9654; Reactiver</button><button class="btn bp bsm printbtn" data-id="'+p.id+'">&#128424; Historique</button></td></tr>';
+  });
+  tb.innerHTML=h;
+  tb.querySelectorAll('.reactbtn').forEach(function(btn){btn.onclick=function(){reactiverPat(btn.getAttribute('data-id'));};});
+  tb.querySelectorAll('.printbtn').forEach(function(btn){btn.onclick=function(){printCloPat(btn.getAttribute('data-id'));};});
+}
+
+async function cloPatChange(){
+  var id=(g('clo-pat')||{value:''}).value;
+  if(id){show('clo-form');}else{hide('clo-form');}
+}
+
+async function cloMotifChange(){
+  var v=(g('clo-motif')||{value:''}).value;
+  if(v==='autre'){show('clo-autre-wrap');}else{hide('clo-autre-wrap');var ca=g('clo-autre');if(ca)ca.value='';}
+}
+
+async function cloturerPat(){
+  var id=(g('clo-pat')||{value:''}).value;
+  hide('clo-err');
+  if(!id){sErr('clo-err','Selectionnez un patient.');show('clo-err');return;}
+  var motif=(g('clo-motif')||{value:''}).value;
+  if(!motif){sErr('clo-err','Choisissez un motif.');show('clo-err');return;}
+  var autre='';
+  if(motif==='autre'){autre=(g('clo-autre')||{value:''}).value.trim();if(!autre){sErr('clo-err','Precisez le motif.');show('clo-err');return;}}
+  askCfm('Cloturer cette fiche ? Le patient ne pourra plus etre encaisse.',async function(){
+    sL(true);
+    try{
+      await PATCH('/patients?id=eq.'+id,{cloture:true,cloture_motif:motif,cloture_autre:autre||null,cloture_date:new Date().toISOString()});
+      allPats=await GET('/patients?select=*&order=nom');
+      sL(false);sOk('clo-ok','Fiche cloturee.');
+      var cp=g('clo-pat');if(cp)cp.value='';
+      var cm=g('clo-motif');if(cm)cm.value='';
+      var ca=g('clo-autre');if(ca)ca.value='';
+      hide('clo-form');hide('clo-autre-wrap');
+      loadCloPats();
+    }catch(e){sL(false);sErr('clo-err','Erreur: '+e.message);show('clo-err');}
+  });
+}
+
+async function reactiverPat(id){
+  askCfm('Reactiver cette fiche patient ?',async function(){
+    sL(true);
+    try{
+      await PATCH('/patients?id=eq.'+id,{cloture:false,cloture_motif:null,cloture_autre:null,cloture_date:null});
+      allPats=await GET('/patients?select=*&order=nom');
+      sL(false);sOk('clo-ok','Fiche reactivee.');loadCloPats();
+    }catch(e){sL(false);alert('Erreur: '+e.message);}
+  });
+}
+
+// UTILISATEURS
+async function loadUsrs(){
+  sL(true);
+  try{
+    var us=await GET('/utilisateurs?select=*&order=nom');
+    sL(false);
+    var ut=g('uttl');if(ut)ut.textContent='Utilisateurs ('+us.length+')';
+    var h='';
+    us.forEach(function(u){h+='<tr><td><strong>'+u.nom+' '+u.prenom+'</strong></td><td>'+u.login+'</td><td><span class="badge '+(u.role==='admin'?'bbb':'bgo')+'">'+(u.role==='admin'?'Admin':'User')+'</span></td><td><button class="btn bd bsm" data-login="'+u.login+'">Supprimer</button></td></tr>';});
+    var tb=g('utbl');if(tb){tb.innerHTML=h;tb.querySelectorAll('button[data-login]').forEach(function(btn){btn.onclick=function(){delUsr(btn.getAttribute('data-login'));};});}
+  }catch(e){sL(false);}
+}
+
+async function saveUsr(){
+  var nom=(g('unom')||{value:''}).value.trim().toUpperCase(),preRaw=(g('upre')||{value:''}).value.trim(),pre=preRaw.length>0?preRaw.charAt(0).toUpperCase()+preRaw.slice(1).toLowerCase():'',dummy='',log=(g('ulog')||{value:''}).value.trim(),pwd=(g('upwd')||{value:''}).value.trim(),rol=(g('urol')||{value:'user'}).value;
+  hide('uerr');
+  if(!nom||!pre||!log||!pwd){sErr('uerr','Tous les champs sont requis.');show('uerr');return;}
+  sL(true);
+  try{
+    var all=await GET('/utilisateurs?select=login');
+    if(all.find(function(u){return u.login===log;})){sL(false);sErr('uerr','Ce login existe deja.');show('uerr');return;}
+    await POST('/utilisateurs',{nom:nom,prenom:pre,login:log,password:pwd,role:rol});
+    sL(false);sOk('uok','Utilisateur cree.');
+    ['unom','upre','ulog','upwd'].forEach(function(id){var e=g(id);if(e)e.value='';});
+    loadUsrs();
+  }catch(e){sL(false);sErr('uerr','Erreur: '+e.message);show('uerr');}
+}
+
+function delUsr(login){
+  if(login==='admin'){alert('Impossible de supprimer admin.');return;}
+  askCfm('Supprimer '+login+' ?',async function(){
+    sL(true);
+    try{await DEL('/utilisateurs?login=eq.'+login);sL(false);loadUsrs();}
+    catch(e){sL(false);alert('Erreur: '+e.message);}
+  });
+}
+
+// RAPPORT
+async function genRap(){
+  var d1=(g('rd1')||{value:''}).value,d2=(g('rd2')||{value:''}).value;
+  sL(true);
+  try{
+    var q='/encaissements?select=*&annule=eq.false';
+    if(d1)q+='&date=gte.'+d1;if(d2)q+='&date=lte.'+d2;
+    q+='&order=ticket.desc';
+    var encs=await GET(q);
+    sL(false);
+    if(!encs.length){alert('Aucun encaissement.');return;}
+    var tot=0;encs.forEach(function(e){tot+=parseFloat(e.total);});
+    var at={};ACTES.forEach(function(a){at[a]=0;});
+    encs.forEach(function(e){if(e.actes)e.actes.forEach(function(a){at[a.nom]=(at[a.nom]||0)+parseFloat(a.montant||0);});});
+    var pt={esp:0,chq:0,cb:0};
+    encs.forEach(function(e){if(e.modalite&&pt[e.modalite]!==undefined)pt[e.modalite]+=parseFloat(e.total);});
+    rapD={encs:encs,tot:tot,at:at,pt:pt,d1:d1,d2:d2};
+    var ar='';ACTES.forEach(function(a){ar+='<tr><td>'+a+'</td><td><strong>'+fN(at[a])+'</strong></td></tr>';});
+    var rc=g('rcont');
+    if(rc){
+      rc.innerHTML='<div class="g3" style="margin-bottom:18px;"><div class="sc"><div class="sl">Tickets</div><div class="sv">'+encs.length+'</div></div><div class="sc"><div class="sl">Total</div><div class="sv" style="font-size:17px;">'+fN(tot)+'</div></div><div class="sc"><div class="sl">Moyenne</div><div class="sv" style="font-size:17px;">'+fN(tot/encs.length)+'</div></div></div><div class="card"><div class="ct">Par acte</div><div class="tw"><table><thead><tr><th>Acte</th><th>Montant</th></tr></thead><tbody>'+ar+'<tr style="background:#e8f0f5;"><td><strong>TOTAL</strong></td><td><strong>'+fN(tot)+'</strong></td></tr></tbody></table></div></div><div class="card"><div class="ct">Par modalite</div><div class="tw"><table><thead><tr><th>Modalite</th><th>Montant</th></tr></thead><tbody><tr><td>Especes</td><td><strong>'+fN(pt.esp)+'</strong></td></tr><tr><td>Cheque</td><td><strong>'+fN(pt.chq)+'</strong></td></tr><tr><td>Carte</td><td><strong>'+fN(pt.cb)+'</strong></td></tr></tbody></table></div></div>';
+      show('rcont');
+    }
+    var bp=g('brpdf');if(bp)bp.style.display='inline-flex';
+  }catch(e){sL(false);alert('Erreur: '+e.message);}
+}
+
+function printRap(){
+  if(!rapD)return;
+  var d=rapD;
+  var per=d.d1&&d.d2?'Du '+fD(d.d1)+' au '+fD(d.d2):d.d1?'A partir du '+fD(d.d1):d.d2?'Jusqu au '+fD(d.d2):'Toutes periodes';
+  var dr='';
+  d.encs.forEach(function(e){
+    var at='';if(e.actes)e.actes.forEach(function(a){at+=a.nom+(a.description?' ('+a.description+')':'')+': '+fN(a.montant)+'<br>';});
+    dr+='<tr><td>'+pad(e.ticket,6)+'</td><td>'+fD(e.date)+'</td><td>'+e.patient_nom+'</td><td style="font-size:8px;">'+at+'</td><td>'+(PMLBL[e.modalite]||'--')+'</td><td>'+(e.user_nom||'--')+'</td><td style="text-align:right">'+fN(e.total)+'</td></tr>';
+  });
+  var ar='';ACTES.forEach(function(a){ar+='<tr><td>'+a+'</td><td style="text-align:right">'+fN(d.at[a])+'</td></tr>';});
+  var h='<!DOCTYPE html><html><head><meta charset="UTF-8"><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:Arial,sans-serif;font-size:10px;padding:10mm;}.hbar{background:#1a3a4a;color:#fff;padding:10px 14px;border-radius:6px;margin-bottom:12px;}.stats{display:flex;gap:8px;margin-bottom:10px;}.stat{flex:1;border:1px solid #e0d8ce;border-radius:5px;padding:6px 10px;background:#faf7f3;}.sl{font-size:8px;text-transform:uppercase;color:#7a8a92;}.sv{font-size:13px;font-weight:bold;color:#1a3a4a;}h2{font-size:11px;color:#1a3a4a;margin:10px 0 4px;border-bottom:1px solid #e0d8ce;padding-bottom:3px;}table{width:100%;border-collapse:collapse;font-size:9px;margin-bottom:10px;}th{background:#1a3a4a;color:#fff;padding:4px 6px;font-size:8px;}td{padding:4px 6px;border-bottom:1px solid #e0d8ce;vertical-align:top;}tr:nth-child(even) td{background:#faf7f3;}.tot td{font-weight:bold;background:#e8f0f5;}@media print{@page{size:A4;margin:8mm;}body{padding:0;}}</style></head><body>';
+  h+='<div class="hbar"><h1 style="font-size:14px;">Orthodontic Studio - Rapport</h1><p style="font-size:9px;opacity:.7;">'+per+' - Genere le '+new Date().toLocaleDateString('fr-TN')+'</p></div>';
+  h+='<div class="stats"><div class="stat"><div class="sl">Tickets</div><div class="sv">'+d.encs.length+'</div></div><div class="stat"><div class="sl">Total encaisse</div><div class="sv">'+fN(d.tot)+'</div></div><div class="stat"><div class="sl">Moyenne</div><div class="sv">'+fN(d.tot/d.encs.length)+'</div></div></div>';
+  h+='<h2>Par acte</h2><table><thead><tr><th>Acte</th><th style="text-align:right">Montant</th></tr></thead><tbody>'+ar+'<tr class="tot"><td>TOTAL</td><td style="text-align:right">'+fN(d.tot)+'</td></tr></tbody></table>';
+  h+='<h2>Par modalite</h2><table><thead><tr><th>Modalite</th><th style="text-align:right">Montant</th></tr></thead><tbody><tr><td>Especes</td><td style="text-align:right">'+fN(d.pt.esp)+'</td></tr><tr><td>Cheque</td><td style="text-align:right">'+fN(d.pt.chq)+'</td></tr><tr><td>Carte</td><td style="text-align:right">'+fN(d.pt.cb)+'</td></tr></tbody></table>';
+  h+='<h2>Detail</h2><table><thead><tr><th>Ticket</th><th>Date</th><th>Patient</th><th>Actes</th><th>Modalite</th><th>Par</th><th style="text-align:right">Total</th></tr></thead><tbody>'+dr+'<tr class="tot"><td colspan="6">TOTAL GENERAL</td><td style="text-align:right">'+fN(d.tot)+'</td></tr></tbody></table>';
+  h+='</body></html>';
+  oP(h);
+}
+
+// SAUVEGARDE
+async function loadSavPreview(){
+  sL(true);
+  try{
+    var incAnn=(g('sav-incann')||{value:'1'}).value==='1';
+    var pats=await GET('/patients?select=*&order=num');
+    var encQ='/encaissements?select=*&order=ticket.desc';
+    if(!incAnn)encQ+='&annule=eq.false';
+    var encs=await GET(encQ);
+    sL(false);
+    var tot=0,ann=0;
+    encs.forEach(function(e){if(!e.annule)tot+=parseFloat(e.total||0);if(e.annule)ann++;});
+    var spc=g('sav-preview-content');
+    if(spc){
+      var ph='<div style="margin-bottom:10px;"><strong>'+pats.length+'</strong> patients, <strong>'+(encs.length-ann)+'</strong> encaissements actifs'+( ann?' (+'+ann+' annules)':'')+', total: <strong>'+fN(tot)+'</strong></div>';
+      ph+='<div class="tw"><table><thead><tr><th>ID</th><th>Nom</th><th>Tel</th><th>Mtt Traitement</th></tr></thead><tbody>';
+      pats.slice(0,5).forEach(function(p){ph+='<tr><td>'+p.num+'</td><td>'+p.nom+' '+p.prenom+'</td><td>'+(p.tel||'--')+'</td><td>'+fN(p.montant_traitement)+'</td></tr>';});
+      if(pats.length>5)ph+='<tr><td colspan="4" style="text-align:center;color:#7a8a92;font-style:italic;">... et '+(pats.length-5)+' autres</td></tr>';
+      ph+='</tbody></table></div>';
+      spc.innerHTML=ph;
+    }
+    show('sav-preview-card');
+    sOk('savok','Apercu charge - '+pats.length+' patients, '+encs.length+' encaissements.');
+    window._savData={pats:pats,encs:encs};
+  }catch(e){sL(false);sErr('saverr','Erreur: '+e.message);show('saverr');}
+}
+
+async function exportSav(){
+  sL(true);
+  try{
+    var incAnn=(g('sav-incann')||{value:'1'}).value==='1';
+    var fmt=(g('sav-fmt')||{value:'json'}).value;
+    var pats=await GET('/patients?select=*&order=num');
+    var encQ='/encaissements?select=*&order=ticket.desc';
+    if(!incAnn)encQ+='&annule=eq.false';
+    var encs=await GET(encQ);
+    var usrs=await GET('/utilisateurs?select=id,nom,prenom,login,role&order=nom');
+    sL(false);
+    var now=new Date();
+    var ds=now.getFullYear()+pad(now.getMonth()+1,2)+pad(now.getDate(),2)+'_'+pad(now.getHours(),2)+pad(now.getMinutes(),2);
+    if(fmt==='json'){
+      var bk={meta:{version:'1.0',generatedAt:now.toISOString(),generatedBy:CU.prenom+' '+CU.nom,totalPatients:pats.length,totalEncaissements:encs.length},patients:pats,encaissements:encs,utilisateurs:usrs.map(function(u){return {id:u.id,nom:u.nom,prenom:u.prenom,login:u.login,role:u.role};})};
+      dlFile(new Blob([JSON.stringify(bk,null,2)],{type:'application/json'}),'orthodontic_backup_'+ds+'.json');
+      sOk('savok','Sauvegarde JSON telechargee.');
+    }else{
+      var NL=String.fromCharCode(10),SEP=';';
+      var cp='ID'+SEP+'Reference'+SEP+'Nom'+SEP+'Prenom'+SEP+'Telephone'+SEP+'Solde'+SEP+'Mtt Traitement'+NL;
+      pats.forEach(function(p){cp+='"'+(p.num||'')+'"'+SEP+'"'+(p.ortho_ref||'')+'"'+SEP+'"'+(p.nom||'')+'"'+SEP+'"'+(p.prenom||'')+'"'+SEP+'"'+(p.tel||'')+'"'+SEP+(p.solde||0)+SEP+(p.montant_traitement||0)+NL;});
+      dlFile(new Blob(['\uFEFF'+cp],{type:'text/csv;charset=utf-8'}),'patients_'+ds+'.csv');
+      setTimeout(function(){
+        var ce='Ticket'+SEP+'Date'+SEP+'Patient'+SEP+'Dossier'+SEP+'Actes'+SEP+'Total'+SEP+'Modalite'+SEP+'Par'+SEP+'Statut'+NL;
+        encs.forEach(function(e){
+          var at=(e.actes||[]).map(function(a){return a.nom+(a.description?' ('+a.description+')':'')+': '+fN(a.montant);}).join(' | ');
+          ce+=pad(e.ticket,6)+SEP+fD(e.date)+SEP+'"'+(e.patient_nom||'')+'"'+SEP+'"'+(e.patient_num||'')+'"'+SEP+'"'+at+'"'+SEP+(e.total||0)+SEP+'"'+(PMLBL[e.modalite]||'')+'"'+SEP+'"'+(e.user_nom||'')+'"'+SEP+(e.annule?'Annule':'Actif')+NL;
+        });
+        dlFile(new Blob(['\uFEFF'+ce],{type:'text/csv;charset=utf-8'}),'encaissements_'+ds+'.csv');
+      },600);
+      sOk('savok','Fichiers CSV telechargés.');
+    }
+  }catch(e){sL(false);sErr('saverr','Erreur: '+e.message);show('saverr');}
+}
+
+function dlFile(blob,filename){
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+}
+
+// PRINT HISTORIQUE PATIENT CLOTURER
+async function printCloPat(id){
+  sL(true);
+  try{
+    var parr=await GET('/patients?id=eq.'+id);
+    var pat=parr&&parr[0];
+    if(!pat){sL(false);alert('Patient introuvable.');return;}
+    var encs=await GET('/encaissements?select=*&patient_id=eq.'+id+'&order=ticket.asc');
+    sL(false);
+    var motifLbl=pat.cloture_motif==='fin_traitement'?'Fin de traitement':pat.cloture_motif==='disparition'?'Disparition du patient':pat.cloture_autre||pat.cloture_motif||'--';
+    var totActif=0,totAnn=0;
+    encs.forEach(function(e){if(e.annule)totAnn+=parseFloat(e.total||0);else totActif+=parseFloat(e.total||0);});
+    var rows='';
+    encs.forEach(function(e){
+      var at='';(e.actes||[]).forEach(function(a){at+=a.nom+(a.description?' ('+a.description+')':'')+': '+fN(a.montant)+'<br>';});
+      rows+='<tr class="'+(e.annule?'ann':'')+'"><td>'+pad(e.ticket,6)+'</td><td>'+fD(e.date)+'</td><td style="font-size:8px;">'+at+'</td><td>'+(PMLBL[e.modalite]||'--')+'</td><td>'+(e.user_nom||'--')+'</td><td style="text-align:right;font-weight:bold;">'+fN(e.total)+'</td><td>'+(e.annule?'Annule':'Actif')+'</td></tr>';
+    });
+    var h='<!DOCTYPE html><html><head><meta charset="UTF-8"><style>';
+    h+='*{margin:0;padding:0;box-sizing:border-box;}body{font-family:Arial,sans-serif;font-size:10px;padding:10mm;}';
+    h+='.hbar{background:#1a3a4a;color:#fff;padding:12px 16px;border-radius:6px;margin-bottom:14px;}';
+    h+='.hbar h1{font-size:15px;margin-bottom:3px;}.hbar p{font-size:9px;opacity:.7;margin-top:2px;}';
+    h+='.infos{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}';
+    h+='.ibox{flex:1;min-width:120px;border:1px solid #e0d8ce;border-radius:6px;padding:7px 10px;background:#faf7f3;}';
+    h+='.il{font-size:8px;text-transform:uppercase;color:#7a8a92;margin-bottom:3px;}';
+    h+='.iv{font-size:12px;font-weight:bold;color:#1a3a4a;}';
+    h+='.clo-box{background:#fde8e6;border:1px solid #f5b8b4;border-radius:6px;padding:8px 12px;margin-bottom:14px;font-size:10px;color:#c0392b;}';
+    h+='.stats{display:flex;gap:8px;margin-bottom:14px;}';
+    h+='.sbox{flex:1;border-radius:6px;padding:8px 12px;text-align:center;}';
+    h+='.sl{font-size:8px;text-transform:uppercase;color:#7a8a92;margin-bottom:2px;}';
+    h+='.sv{font-size:13px;font-weight:bold;color:#1a3a4a;}';
+    h+='table{width:100%;border-collapse:collapse;font-size:9px;}';
+    h+='th{background:#1a3a4a;color:#fff;padding:4px 6px;text-align:left;font-size:8px;}';
+    h+='td{padding:4px 6px;border-bottom:1px solid #e0d8ce;vertical-align:top;}';
+    h+='tr.ann td{opacity:.5;text-decoration:line-through;}';
+    h+='tr:nth-child(even):not(.ann) td{background:#faf7f3;}';
+    h+='.tot td{font-weight:bold;background:#e8f0f5;}';
+    h+='.foot{text-align:center;font-size:8px;color:#aaa;margin-top:12px;border-top:1px solid #e0d8ce;padding-top:6px;}';
+    h+='@media print{@page{size:A4;margin:8mm;}body{padding:0;}}';
+    h+='</style></head><body>';
+    h+='<div class="hbar"><h1>Orthodontic Studio -- Historique Patient</h1>';
+    h+='<p>Document genere le '+new Date().toLocaleDateString('fr-TN')+' par '+CU.prenom+' '+CU.nom+'</p></div>';
+    h+='<div class="infos">';
+    h+='<div class="ibox"><div class="il">N Dossier</div><div class="iv">'+pat.num+'</div></div>';
+    h+='<div class="ibox"><div class="il">Nom</div><div class="iv">'+pat.nom+' '+pat.prenom+'</div></div>';
+    h+='<div class="ibox"><div class="il">Telephone</div><div class="iv">'+(pat.tel||'--')+'</div></div>';
+    h+='<div class="ibox"><div class="il">Ref Orthalis</div><div class="iv">'+(pat.ortho_ref||'--')+'</div></div>';
+    h+='<div class="ibox"><div class="il">Mtt total traitement</div><div class="iv">'+fN(pat.montant_traitement)+'</div></div>';
+    h+='<div class="ibox"><div class="il">Solde migration</div><div class="iv">'+fN(pat.solde)+'</div></div>';
+    h+='</div>';
+    h+='<div class="clo-box"><strong>&#128274; Fiche cloturee</strong> -- Motif: '+motifLbl+(pat.cloture_date?' -- Date: '+fD(pat.cloture_date.split('T')[0]):'')+'</div>';
+    h+='<div class="stats">';
+    h+='<div class="sbox" style="background:#d4f4e4;border:1px solid #a8e6c8;"><div class="sl">Tickets actifs</div><div class="sv">'+encs.filter(function(e){return !e.annule;}).length+'</div></div>';
+    h+='<div class="sbox" style="background:#d4f4e4;border:1px solid #a8e6c8;"><div class="sl">Total encaisse</div><div class="sv">'+fN(totActif)+'</div></div>';
+    h+='<div class="sbox" style="background:#fde8e6;border:1px solid #f5b8b4;"><div class="sl">Tickets annules</div><div class="sv">'+encs.filter(function(e){return e.annule;}).length+'</div></div>';
+    h+='<div class="sbox" style="background:#fde8e6;border:1px solid #f5b8b4;"><div class="sl">Montant annule</div><div class="sv">'+fN(totAnn)+'</div></div>';
+    h+='</div>';
+    h+='<table><thead><tr><th>Ticket</th><th>Date</th><th>Actes</th><th>Modalite</th><th>Par</th><th style="text-align:right">Total</th><th>Statut</th></tr></thead><tbody>';
+    h+=rows||'<tr><td colspan="7" style="text-align:center;padding:10px;color:#7a8a92;">Aucun encaissement</td></tr>';
+    h+='<tr class="tot"><td colspan="5" style="text-align:right;">TOTAL ENCAISSE (actifs)</td><td style="text-align:right;">'+fN(totActif)+'</td><td></td></tr>';
+    h+='</tbody></table>';
+    h+='<div class="foot">Orthodontic Studio -- Document confidentiel</div>';
+    h+='</body></html>';
+    oP(h);
+  }catch(e){sL(false);alert('Erreur: '+e.message);}
+}
+
+// PRINT ENCOURS
+function printEncours(){
+  var d=window._enc2Data;
+  if(!d){alert('Affichez d abord un encours.');return;}
+  var pat=d.pat;
+  var per=d.d1&&d.d2?'Du '+fD(d.d1)+' au '+fD(d.d2):d.d1?'A partir du '+fD(d.d1):d.d2?'Jusqu au '+fD(d.d2):'Toute la periode';
+  var rows='';
+  d.encs.forEach(function(e){
+    var at='';(e.actes||[]).forEach(function(a){at+=a.nom+(a.description?' ('+a.description+')':'')+': '+fN(a.montant)+'<br>';});
+    rows+='<tr><td>'+pad(e.ticket,6)+'</td><td>'+fD(e.date)+'</td><td style="font-size:8px;">'+at+'</td><td>'+(PMLBL[e.modalite]||'--')+'</td><td>'+(e.user_nom||'--')+'</td><td style="text-align:right;font-weight:bold;">'+fN(e.total)+'</td></tr>';
+  });
+  var autresRows='';
+  ACTES_AUTRES.forEach(function(a){autresRows+='<tr><td>'+a+'</td><td style="text-align:right">'+fN(d.encAutres[a])+'</td></tr>';});
+  var h='<!DOCTYPE html><html><head><meta charset="UTF-8"><style>';
+  h+='*{margin:0;padding:0;box-sizing:border-box;}body{font-family:Arial,sans-serif;font-size:10px;padding:10mm;}';
+  h+='.hbar{background:#1a3a4a;color:#fff;padding:12px 16px;border-radius:6px;margin-bottom:14px;}';
+  h+='.hbar h1{font-size:15px;margin-bottom:2px;}.hbar p{font-size:9px;opacity:.7;}';
+  h+='.recap{display:flex;gap:8px;margin-bottom:14px;}';
+  h+='.rbox{flex:1;border:1px solid #e0d8ce;border-radius:6px;padding:8px 12px;background:#faf7f3;text-align:center;}';
+  h+='.rbox.dark{background:#1a3a4a;border-color:#1a3a4a;color:#fff;}';
+  h+='.rbox.gold{background:#fdf7ef;border-color:#c8965a;}';
+  h+='.rl{font-size:8px;text-transform:uppercase;color:#7a8a92;margin-bottom:4px;}';
+  h+='.rbox.dark .rl{color:rgba(255,255,255,.6);}';
+  h+='.rv{font-size:14px;font-weight:bold;color:#1a3a4a;}';
+  h+='.rbox.dark .rv{color:#fff;}.rbox.gold .rv{color:#c8965a;}';
+  h+='.prog{background:#e0d8ce;border-radius:10px;height:8px;margin:10px 0 4px;}';
+  h+='.progf{background:#c8965a;border-radius:10px;height:8px;}';
+  h+='h2{font-size:11px;color:#1a3a4a;margin:12px 0 6px;border-bottom:1px solid #e0d8ce;padding-bottom:3px;}';
+  h+='table{width:100%;border-collapse:collapse;font-size:9px;margin-bottom:12px;}';
+  h+='th{background:#1a3a4a;color:#fff;padding:4px 6px;text-align:left;font-size:8px;}';
+  h+='td{padding:4px 6px;border-bottom:1px solid #e0d8ce;vertical-align:top;}';
+  h+='tr:nth-child(even) td{background:#faf7f3;}';
+  h+='.tot td{font-weight:bold;background:#e8f0f5;}';
+  h+='.foot{text-align:center;font-size:8px;color:#aaa;margin-top:12px;border-top:1px solid #e0d8ce;padding-top:6px;}';
+  h+='@media print{@page{size:A4;margin:8mm;}body{padding:0;}}';
+  h+='</style></head><body>';
+  h+='<div class="hbar"><h1>Orthodontic Studio -- Encours Patient</h1>';
+  h+='<p>'+pat.nom+' '+pat.prenom+' | Dossier: '+pat.num+(pat.ortho_ref?' | Ref: '+pat.ortho_ref:'')+(pat.tel?' | Tel: '+pat.tel:'')+'</p>';
+  h+='<p>'+per+' -- Genere le '+new Date().toLocaleDateString('fr-TN')+'</p></div>';
+  h+='<div class="recap">';
+  h+='<div class="rbox dark"><div class="rl">Montant total traitement</div><div class="rv">'+fN(d.mtt)+'</div></div>';
+  h+='<div class="rbox gold"><div class="rl">Encaisse traitement</div><div class="rv">'+fN(d.encTrait)+'</div>';
+  if(d.soldeMig>0)h+='<div style="font-size:7px;color:#7a8a92;margin-top:2px;">dont '+fN(d.soldeMig)+' solde migration</div>';
+  h+='</div>';
+  h+='<div class="rbox dark"><div class="rl">Restant du</div><div class="rv" style="color:#f39c12;">'+fN(Math.max(0,d.restant))+'</div></div>';
+  h+='</div>';
+  h+='<div class="prog"><div class="progf" style="width:'+d.pct+'%;"></div></div>';
+  h+='<div style="text-align:center;font-size:9px;color:#7a8a92;margin-bottom:12px;">'+d.pct+'% encaisse</div>';
+  h+='<h2>Autres encaissements</h2>';
+  h+='<table><thead><tr><th>Acte</th><th style="text-align:right">Montant</th></tr></thead><tbody>'+autresRows+'</tbody></table>';
+  h+='<h2>Detail des encaissements ('+d.encs.length+')</h2>';
+  h+='<table><thead><tr><th>Ticket</th><th>Date</th><th>Actes</th><th>Modalite</th><th>Par</th><th style="text-align:right">Total</th></tr></thead><tbody>'+rows;
+  var totEncs=0;d.encs.forEach(function(e){totEncs+=parseFloat(e.total);});
+  h+='<tr class="tot"><td colspan="5" style="text-align:right;">TOTAL ENCAISSE</td><td style="text-align:right;">'+fN(totEncs)+'</td></tr>';
+  h+='</tbody></table>';
+  h+='<div class="foot">Orthodontic Studio -- '+new Date().toLocaleDateString('fr-TN')+'</div>';
+  h+='</body></html>';
+  oP(h);
+}
+
+
+// SUIVI GLOBAL PATIENTS
+var suiviFull=[], suiviPage=1;
+
+async function loadSuivi(){
+  sL(true);
+  try{
+    var stat=(g('suivi-stat')||{value:'actif'}).value;
+    var srch=(g('suivi-srch')||{value:''}).value.trim().toLowerCase();
+    // Load all patients
+    var pats=await GET('/patients?select=*&order=nom');
+    // Filter by status
+    if(stat==='actif')pats=pats.filter(function(p){return !p.cloture;});
+    else if(stat==='cloture')pats=pats.filter(function(p){return p.cloture;});
+    // Filter by search
+    if(srch)pats=pats.filter(function(p){
+      return (p.nom&&p.nom.toLowerCase().includes(srch))||
+             (p.prenom&&p.prenom.toLowerCase().includes(srch))||
+             (p.tel&&p.tel.includes(srch))||
+             (p.ortho_ref&&p.ortho_ref.toLowerCase().includes(srch));
+    });
+    // Load all encaissements at once
+    var allEncs=await GET('/encaissements?select=patient_id,actes,total,annule&annule=eq.false');
+    sL(false);
+    // Build map patient_id -> encaissements
+    var encMap={};
+    allEncs.forEach(function(e){
+      var pid=e.patient_id;
+      if(!encMap[pid])encMap[pid]=[];
+      encMap[pid].push(e);
+    });
+    // Compute per patient
+    var rows=pats.map(function(p){
+      var mtt=parseFloat(p.montant_traitement||0);
+      var soldeMig=parseFloat(p.solde||0);
+      var encs=encMap[p.id]||[];
+      var encTrait=soldeMig; // start with migration
+      var autres={Consultation:0,Penalites:0};autres['Divers actes']=0;
+      encs.forEach(function(e){
+        (e.actes||[]).forEach(function(a){
+          if(ACTES_TRAIT.indexOf(a.nom)>=0)encTrait+=parseFloat(a.montant||0);
+          if(autres[a.nom]!==undefined)autres[a.nom]+=parseFloat(a.montant||0);
+        });
+      });
+      var restant=Math.max(0,mtt-encTrait);
+      var pct=mtt>0?Math.min(100,Math.round(encTrait/mtt*100)):0;
+      return {p:p,mtt:mtt,soldeMig:soldeMig,encTrait:encTrait,restant:restant,pct:pct,autres:autres};
+    });
+    suiviFull=rows;suiviPage=1;
+    // Global stats
+    var totMtt=0,totEnc=0,totRest=0;
+    rows.forEach(function(r){totMtt+=r.mtt;totEnc+=r.encTrait;totRest+=r.restant;});
+    var ss=g('suivi-stats');
+    if(ss){
+      ss.innerHTML='<div class="sc"><div class="sl">Patients</div><div class="sv">'+rows.length+'</div></div>'+
+        '<div class="sc"><div class="sl">Total traitement</div><div class="sv" style="font-size:16px;">'+fN(totMtt)+'</div></div>'+
+        '<div class="sc"><div class="sl">Total encaisse</div><div class="sv" style="color:#1e8c5a;font-size:16px;">'+fN(totEnc)+'</div></div>'+
+        '<div class="sc" style="background:#1a3a4a;border-color:#1a3a4a;"><div class="sl" style="color:rgba(255,255,255,.7)">Restant global</div><div class="sv" style="color:#f39c12;font-size:16px;">'+fN(totRest)+'</div></div>'+
+        '<div class="sc"><div class="sl">Taux global</div><div class="sv">'+( totMtt>0?Math.round(totEnc/totMtt*100):0)+'%</div></div>';
+      show('suivi-stats');
+    }
+    renderSuiviTable();
+    show('suivi-res');
+    var bp=g('btn-suivi-print');if(bp)bp.style.display='inline-flex';
+    // Store for print
+    window._suiviData={rows:rows,stat:stat,totMtt:totMtt,totEnc:totEnc,totRest:totRest};
+  }catch(e){sL(false);alert('Erreur: '+e.message);}
+}
+
+function pctBar(pct){
+  var col=pct>=100?'#1e8c5a':pct>=50?'#c8965a':'#c0392b';
+  return '<div style="background:#e0d8ce;border-radius:20px;height:8px;min-width:60px;"><div style="background:'+col+';border-radius:20px;height:8px;width:'+pct+'%;"></div></div><div style="font-size:10px;text-align:center;color:'+col+';font-weight:700;margin-top:2px;">'+pct+'%</div>';
+}
+
+function renderSuiviTable(){
+  var data=suiviFull;
+  var pages=Math.max(1,Math.ceil(data.length/PG));
+  if(suiviPage>pages)suiviPage=1;
+  var start=(suiviPage-1)*PG,end=Math.min(start+PG,data.length),slice=data.slice(start,end);
+  var ttl=g('suivi-title');if(ttl)ttl.textContent='Resultats ('+data.length+' patients)';
+  var h='';
+  slice.forEach(function(r){
+    var p=r.p;
+    var statut=p.cloture?'<span class="badge brr" style="font-size:10px;">Clot.</span>':'<span class="badge bgo" style="font-size:10px;">Actif</span>';
+    var restColor=r.restant>0?'color:#c0392b;':'color:#1e8c5a;';
+    h+='<tr>';
+    h+='<td><span class="badge bbb">'+p.num+'</span></td>';
+    h+='<td><strong>'+p.nom+'</strong> '+p.prenom+'</td>';
+    h+='<td style="font-size:12px;">'+(p.tel||'--')+'</td>';
+    h+='<td style="text-align:right;font-weight:600;">'+fN(r.mtt)+'</td>';
+    h+='<td style="text-align:right;color:#7a8a92;">'+fN(r.soldeMig)+'</td>';
+    h+='<td style="text-align:right;color:#1e8c5a;font-weight:600;">'+fN(r.encTrait)+'</td>';
+    h+='<td style="text-align:right;'+restColor+'font-weight:600;">'+fN(r.restant)+'</td>';
+    h+='<td style="text-align:center;min-width:70px;">'+pctBar(r.pct)+'</td>';
+    h+='<td style="text-align:right;font-size:12px;">'+fN(r.autres['Consultation'])+'</td>';
+    h+='<td style="text-align:right;font-size:12px;">'+fN(r.autres['Divers actes'])+'</td>';
+    h+='<td style="text-align:right;font-size:12px;">'+fN(r.autres['P\u00e9nalit\u00e9s']||r.autres['Penalites']||0)+'</td>';
+    h+='<td>'+statut+'</td>';
+    h+='</tr>';
+  });
+  var tb=g('suivi-tbody');if(tb)tb.innerHTML=h||'<tr><td colspan="12" style="text-align:center;color:#7a8a92;padding:20px;">Aucun patient</td></tr>';
+  // Footer totals
+  var tf=g('suivi-tfoot');
+  if(tf&&window._suiviData){
+    var d=window._suiviData;
+    tf.innerHTML='<tr style="background:#1a3a4a;color:#fff;font-weight:700;"><td colspan="3" style="padding:10px 11px;text-align:right;font-size:12px;">TOTAUX ('+data.length+' patients)</td><td style="text-align:right;padding:10px 11px;">'+fN(d.totMtt)+'</td><td></td><td style="text-align:right;padding:10px 11px;color:#c8965a;">'+fN(d.totEnc)+'</td><td style="text-align:right;padding:10px 11px;color:#f39c12;">'+fN(d.totRest)+'</td><td colspan="5"></td></tr>';
+  }
+  renderPag('suivi-pag',pages,suiviPage,function(p){suiviPage=p;renderSuiviTable();});
+}
+
+function printSuivi(){
+  var d=window._suiviData;
+  if(!d){alert('Chargez d abord le suivi.');return;}
+  var rows='';
+  d.rows.forEach(function(r){
+    var p=r.p;
+    var restColor=r.restant>0?'color:#c0392b':'color:#1e8c5a';
+    rows+='<tr>';
+    rows+='<td>'+p.num+'</td>';
+    rows+='<td><strong>'+p.nom+'</strong> '+p.prenom+'</td>';
+    rows+='<td>'+(p.tel||'--')+'</td>';
+    rows+='<td style="text-align:right">'+fN(r.mtt)+'</td>';
+    rows+='<td style="text-align:right;color:#7a8a92">'+fN(r.soldeMig)+'</td>';
+    rows+='<td style="text-align:right;color:#1e8c5a;font-weight:bold">'+fN(r.encTrait)+'</td>';
+    rows+='<td style="text-align:right;'+restColor+';font-weight:bold">'+fN(r.restant)+'</td>';
+    rows+='<td style="text-align:center;font-weight:bold">'+r.pct+'%</td>';
+    rows+='<td style="text-align:right">'+fN(r.autres['Consultation'])+'</td>';
+    rows+='<td style="text-align:right">'+fN(r.autres['Divers actes'])+'</td>';
+    rows+='<td style="text-align:right">'+fN(r.autres['Pénalités']||r.autres['Penalites']||0)+'</td>';
+    rows+='<td>'+(p.cloture?'Clot.':'Actif')+'</td>';
+    rows+='</tr>';
+  });
+  var h='<!DOCTYPE html><html><head><meta charset="UTF-8"><style>';
+  h+='*{margin:0;padding:0;box-sizing:border-box;}body{font-family:Arial,sans-serif;font-size:8px;padding:8mm;}';
+  h+='.hbar{background:#1a3a4a;color:#fff;padding:10px 14px;border-radius:5px;margin-bottom:10px;}';
+  h+='.hbar h1{font-size:13px;margin-bottom:2px;}.hbar p{font-size:8px;opacity:.7;}';
+  h+='.stats{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;}';
+  h+='.sb{flex:1;min-width:100px;border:1px solid #e0d8ce;border-radius:4px;padding:5px 8px;background:#faf7f3;text-align:center;}';
+  h+='.sl{font-size:7px;text-transform:uppercase;color:#7a8a92;}.sv{font-size:11px;font-weight:bold;color:#1a3a4a;}';
+  h+='table{width:100%;border-collapse:collapse;}';
+  h+='th{background:#1a3a4a;color:#fff;padding:4px 5px;text-align:left;font-size:7px;white-space:nowrap;}';
+  h+='th.r,td.r{text-align:right;}td.c{text-align:center;}';
+  h+='td{padding:3px 5px;border-bottom:1px solid #e0d8ce;vertical-align:middle;white-space:nowrap;}';
+  h+='tr:nth-child(even) td{background:#faf7f3;}';
+  h+='.tot td{font-weight:bold;background:#1a3a4a;color:#fff;padding:5px;}';
+  h+='@media print{@page{size:A4 landscape;margin:6mm;}body{padding:0;}}';
+  h+='</style></head><body>';
+  h+='<div class="hbar"><h1>Orthodontic Studio -- Suivi Global Patients</h1>';
+  h+='<p>Genere le '+new Date().toLocaleDateString('fr-TN')+' par '+CU.prenom+' '+CU.nom+' -- '+d.rows.length+' patients</p></div>';
+  h+='<div class="stats">';
+  h+='<div class="sb"><div class="sl">Patients</div><div class="sv">'+d.rows.length+'</div></div>';
+  h+='<div class="sb"><div class="sl">Total traitement</div><div class="sv">'+fN(d.totMtt)+'</div></div>';
+  h+='<div class="sb"><div class="sl">Total encaisse</div><div class="sv" style="color:#1e8c5a">'+fN(d.totEnc)+'</div></div>';
+  h+='<div class="sb" style="background:#fff8e1"><div class="sl">Restant global</div><div class="sv" style="color:#c0392b">'+fN(d.totRest)+'</div></div>';
+  h+='<div class="sb"><div class="sl">Taux global</div><div class="sv">'+(d.totMtt>0?Math.round(d.totEnc/d.totMtt*100):0)+'%</div></div>';
+  h+='</div>';
+  h+='<table><thead><tr><th>Dossier</th><th>Nom</th><th>Tel</th><th class="r">Mtt Traitement</th><th class="r">Solde Mig.</th><th class="r">Enc. Trait.</th><th class="r">Restant</th><th class="c">Taux</th><th class="r">Consultation</th><th class="r">Divers</th><th class="r">Penalites</th><th>Statut</th></tr></thead>';
+  h+='<tbody>'+rows+'</tbody>';
+  h+='<tfoot><tr class="tot"><td colspan="3">TOTAUX</td><td class="r">'+fN(d.totMtt)+'</td><td></td><td class="r" style="color:#c8965a">'+fN(d.totEnc)+'</td><td class="r" style="color:#f39c12">'+fN(d.totRest)+'</td><td colspan="5"></td></tr></tfoot>';
+  h+='</table></body></html>';
+  oP(h);
+}
+
+// INIT
+window.onload=function(){
+  g('btnlog').onclick=doLogin;
+  g('lp').onkeydown=function(e){if(e.key==='Enter')doLogin();};
+  g('btnout').onclick=doLogout;
+  g('btnmenu').onclick=openSide;
+  g('dov').onclick=closeSide;
+  g('cno').onclick=closeCfm;
+  g('cyes').onclick=function(){if(cfmFn){var f=cfmFn;cfmFn=null;hide('cmod');f();}};
+  g('nenc').onclick=function(){goPage('enc');};
+  g('npat').onclick=function(){goPage('pat');};
+  g('ncons').onclick=function(){goPage('cons');};
+  g('nenc2').onclick=function(){goPage('enc2');};
+  g('nann').onclick=function(){goPage('ann');};
+  g('nupd').onclick=function(){goPage('upd');};
+  g('nclo').onclick=function(){goPage('clo');};
+  g('nusr').onclick=function(){goPage('usr');};
+  g('nrap').onclick=function(){goPage('rap');};
+  g('nsav').onclick=function(){goPage('sav');};
+  g('epat').onchange=loadPInfo;
+  g('pmesp').onclick=function(){setPM('esp');};
+  g('pmchq').onclick=function(){setPM('chq');};
+  g('pmcb').onclick=function(){setPM('cb');};
+  g('bsave').onclick=saveEnc;
+  g('btkt').onclick=printTkt;
+  g('bspat').onclick=savePat;
+  g('bspat-enc').onclick=function(){hide('bspat-enc');goPage('enc');};
+  g('patsrch').oninput=function(){patSearch=g('patsrch').value;patPage=1;renderPatTable();};
+  g('bfilt').onclick=runFilter;
+  g('bcpdf').onclick=printCons;
+  g('bsrch').onclick=searchAnn;
+  g('upd-pat').onchange=loadUpdForm;
+  g('btn-upd-pat').onclick=saveUpdPat;
+  g('clo-pat').onchange=cloPatChange;
+  g('clo-motif').onchange=cloMotifChange;
+  g('btn-clo').onclick=cloturerPat;
+  g('btn-enc2').onclick=showEncours;
+  g('nsuivi').onclick=function(){goPage('suivi');};
+  g('btn-suivi').onclick=loadSuivi;
+  g('btn-suivi-print').onclick=printSuivi;
+  g('suivi-srch').onkeydown=function(e){if(e.key==='Enter')loadSuivi();};
+  g('btn-enc2-print').onclick=printEncours;
+  g('bgenr').onclick=genRap;
+  g('brpdf').onclick=printRap;
+  g('btn-sav-preview').onclick=loadSavPreview;
+  g('btn-sav-export').onclick=exportSav;
+  buildActes();
+  setupPatFormAC('pnom','ac-nom','nom');
+  // Enforce format in real time
+  var pnomEl=g('pnom');if(pnomEl)pnomEl.addEventListener('blur',function(){this.value=this.value.toUpperCase();});
+  var ppreEl=g('ppre');if(ppreEl)ppreEl.addEventListener('blur',function(){var v=this.value.trim();this.value=v.length>0?v.charAt(0).toUpperCase()+v.slice(1).toLowerCase():'';});
+  var unomEl=g('unom');if(unomEl)unomEl.addEventListener('blur',function(){this.value=this.value.toUpperCase();});
+  var upreEl=g('upre');if(upreEl)upreEl.addEventListener('blur',function(){var v=this.value.trim();this.value=v.length>0?v.charAt(0).toUpperCase()+v.slice(1).toLowerCase():'';});
+  setupPatFormAC('ppre','ac-pre','prenom');
+};
+
+</script>
+</body>
+</html>
